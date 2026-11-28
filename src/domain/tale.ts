@@ -30,3 +30,12 @@ export interface Tale {
   coverImage: string | null;
   tags: string[];
 }
+
+export function getTaleCategorySlug(category: string): string {
+  return category
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('fr')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}

@@ -3,6 +3,7 @@ import { AppLayout } from '../components/layout/AppLayout';
 import { ErrorBoundary } from '../components/layout/ErrorBoundary';
 import { ComingSoonPage } from '../pages/ComingSoonPage';
 import { HomePage } from '../pages/HomePage';
+import { TaleCollectionPage } from '../pages/TaleCollectionPage';
 import { TaleDetailPage } from '../pages/TaleDetailPage';
 import { TalesPage } from '../pages/TalesPage';
 import { RiddlesPage } from '../pages/RiddlesPage';
@@ -16,6 +17,8 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/devinettes" element={<RiddlesPage />} />
             <Route path="/contes" element={<TalesPage />} />
+            <Route path="/contes/tous" element={<TaleCollectionPage />} />
+            <Route path="/contes/themes/:categorySlug" element={<TaleCollectionPage />} />
             <Route path="/contes/:slug" element={<TaleDetailPage />} />
             <Route
               path="/contact"
