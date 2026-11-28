@@ -13,7 +13,7 @@ export function PageTransition({ children }: PageTransitionProps) {
   const { pathname } = useLocation();
 
   return (
-    <div key={pathname} className="zirin-page-enter min-h-full w-full">
+    <div key={pathname} className="zirin-page-enter flex min-h-full w-full flex-1 flex-col">
       {children}
     </div>
   );

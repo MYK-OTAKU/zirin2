@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AppDock } from '../navigation/AppDock';
 import { PageTransition } from '../navigation/PageTransition';
 
@@ -7,6 +8,9 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
+  const { pathname } = useLocation();
+  const isFullBleed = pathname === '/' || pathname === '/contact';
+
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-zirin-ivory text-zirin-ink">
       <a
@@ -18,7 +22,9 @@ export function AppLayout({ children }: AppLayoutProps) {
 
       <main
         id="main-content"
-        className="zirin-main-scroll relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-24"
+        className={`zirin-main-scroll relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${
+          isFullBleed ? 'pb-0 lg:overflow-hidden' : 'pb-24'
+        }`}
       >
         <PageTransition>{children}</PageTransition>
       </main>

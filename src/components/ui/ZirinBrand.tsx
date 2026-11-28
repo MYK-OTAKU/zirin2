@@ -1,14 +1,17 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 interface ZirinBrandProps {
   className?: string;
 }
 
 /**
- * Provisional typographic brand mark for Zirin.
- * To be replaced once the final logo is approved (see CAHIER_DES_CHARGES.md).
+ * Brand mark for Zirin.
+ * Adapts text color on the Home hero backdrop for crisp contrast.
  */
 export function ZirinBrand({ className = '' }: ZirinBrandProps) {
+  const { pathname } = useLocation();
+  const isDarkBackdrop = pathname === '/' || pathname === '/contact';
+
   return (
     <Link
       to="/"
@@ -17,15 +20,21 @@ export function ZirinBrand({ className = '' }: ZirinBrandProps) {
     >
       <span
         aria-hidden="true"
-        className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-zirin-brown/15 bg-zirin-ivory shadow-sm transition-transform duration-200 group-hover:scale-105"
+        className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-zirin-ivory/40 bg-white p-0.5 shadow-md transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
       >
         <img
-          src={`${import.meta.env.BASE_URL}images/zirin-logo.jpg`}
+          src={`${import.meta.env.BASE_URL}images/zirin-logo.png`}
           alt=""
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       </span>
-      <span className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-zirin-brown">
+      <span
+        className={`font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-3xl ${
+          isDarkBackdrop
+            ? 'text-zirin-ivory [text-shadow:0_2px_12px_rgba(20,10,4,0.85),0_1px_3px_rgba(20,10,4,0.9)]'
+            : 'text-zirin-brown'
+        }`}
+      >
         Zirin
       </span>
     </Link>

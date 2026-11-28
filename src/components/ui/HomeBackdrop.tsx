@@ -11,19 +11,19 @@ export function HomeBackdrop() {
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
       <img
-        src={`${import.meta.env.BASE_URL}images/hero-bg-circle.jpg`}
+        src={`${import.meta.env.BASE_URL}images/hero-bg-baobab-wide.jpg`}
         alt=""
         decoding="async"
         fetchPriority="high"
         className="h-full w-full object-cover object-center"
       />
 
-      {/* Ultra-light central glow so both the griot behind the text and the typography stay crisp */}
+      {/* Subtle warm dark vignette so ivory hero text and the campfire glow both pop clearly */}
       <div
-        className="absolute "
+        className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 46% 36% at 50% 46%, rgba(255, 249, 240, 0.28) 0%, rgba(255, 249, 240, 0) 100%)',
+            'radial-gradient(ellipse 65% 55% at 50% 42%, rgba(28, 14, 6, 0.38) 0%, rgba(28, 14, 6, 0.18) 65%, rgba(28, 14, 6, 0.32) 100%)',
         }}
       />
     </div>

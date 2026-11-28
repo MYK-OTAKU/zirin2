@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zirin - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#594238",
+                        "secondary": "#865300",
+                        "on-secondary-fixed-variant": "#663e00",
+                        "on-tertiary-fixed-variant": "#6b3a18",
+                        "inverse-on-surface": "#f7f0e7",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffddb9",
+                        "on-secondary-container": "#694000",
+                        "on-surface": "#1e1b16",
+                        "on-background": "#1e1b16",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f4ede4",
+                        "surface-container-highest": "#e8e2d9",
+                        "primary": "#9f3d00",
+                        "surface-dim": "#dfd9d0",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#a16741",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fda62a",
+                        "inverse-primary": "#ffb596",
+                        "surface-variant": "#e8e2d9",
+                        "inverse-surface": "#33302a",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#feb78a",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#a33e00",
+                        "background": "#ffffff",
+                        "tertiary-fixed": "#ffdbc8",
+                        "primary-container": "#c74e00",
+                        "outline-variant": "#e0c0b2",
+                        "surface-container-high": "#eee7de",
+                        "outline": "#8d7166",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb963",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#ffdbcd",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#ffffff",
+                        "surface-container-low": "#fcfaf6",
+                        "primary-fixed-dim": "#ffb596",
+                        "on-tertiary-fixed": "#321300",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface": "#ffffff",
+                        "tertiary": "#844f2b",
+                        "on-primary-fixed": "#360f00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "lg": "40px",
+                        "margin-mobile": "20px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Be Vietnam Pro"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "caption": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col justify-center items-center sm:bg-surface-container-low">
+<!-- Mobile Container (Simulated for Web View) -->
+<main class="w-full h-full sm:w-[375px] sm:h-[812px] sm:rounded-[40px] sm:shadow-2xl sm:overflow-hidden bg-white relative flex flex-col sm:my-8 transition-all duration-300">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 pt-safe z-10 absolute top-0">
+<div class="w-8 h-8"></div> <!-- Spacer -->
+<button class="text-label-md font-label-md text-secondary hover:text-primary transition-colors py-2 px-4 rounded-full hover:bg-surface-container-high active:scale-95" id="skipBtn">
+                Skip
+            </button>
+</header>
+<!-- Carousel Container -->
+<div class="flex-grow flex flex-row overflow-x-auto snap-x snap-mandatory hide-scrollbar w-full h-full" id="carousel">
+<!-- Slide 1: Welcome / Mission -->
+<section class="min-w-full h-full flex flex-col snap-center pt-24 pb-8 px-margin-mobile justify-between relative">
+<div class="flex-grow flex flex-col items-center justify-center space-y-lg relative">
+<!-- Image Wrapper -->
+<div class="relative w-full max-w-[280px] aspect-square rounded-[32px] overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-secondary-fixed-dim/10 rounded-[32px] z-10 mix-blend-multiply"></div>
+<img class="object-cover w-full h-full absolute inset-0 z-0" data-alt="A warm, stylized digital illustration of a large Baobab tree silhouetted against a golden sunset. Underneath the tree, a diverse group of people sit in a circle around a glowing hearth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsSjyrbxibFqRNu3tDSE-i3uembtA4GOz10d4kEwZ0NcZ3gQIaCdazttsqLaDIBdhWBsb9fXxyHLmI89h0VN1HhqjtQVGacn_s64rxVEswirG9jVf28sqFQ0muodHS6t4d_PE7d-2ij7QSZrztAR-dJOYHk8p-SRFN4zeUXfBz0jwfw6fD0weEBCbzDPbTrJN3BExaWj50LIucEkuIM2eKjs_IauiShbQsYrWBHPWA-ocUqqSNyj01Xp24Pb5sKhwJvoa_8ymqB18"/>
+</div>
+<div class="text-center space-y-sm px-4">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Gather 'Round the Hearth</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Discover the rich tapestry of African oral traditions. Zirin brings ancient tales and riddles to your hands, preserving wisdom for generations.</p>
+</div>
+</div>
+</section>
+<!-- Slide 2: Audio & Accessibility -->
+<section class="min-w-full h-full flex flex-col snap-center pt-24 pb-8 px-margin-mobile justify-between relative">
+<div class="flex-grow flex flex-col items-center justify-center space-y-lg relative">
+<!-- Image Wrapper -->
+<div class="relative w-full max-w-[280px] aspect-square rounded-[32px] overflow-hidden shadow-sm p-8 bg-surface-container-lowest border border-surface-variant flex items-center justify-center">
+<div class="relative z-10 text-center space-y-4">
+<div class="w-24 h-24 rounded-full bg-secondary flex items-center justify-center mx-auto shadow-md">
+<span class="material-symbols-outlined text-on-primary text-[48px]" data-weight="fill">play_arrow</span>
+</div>
+<div class="h-2 w-48 bg-surface-variant rounded-full mx-auto overflow-hidden">
+<div class="h-full w-1/3 bg-secondary-container rounded-full"></div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed rounded-bl-full opacity-40 z-0"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-tertiary-fixed rounded-tr-full opacity-40 z-0"></div>
+</div>
+<div class="text-center space-y-sm px-4">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Listen and Learn</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Experience stories as they were meant to be shared. Listen to authentic narrations and engage with tactile, child-friendly controls.</p>
+</div>
+</div>
+</section>
+<!-- Slide 3: Interactive Riddles -->
+<section class="min-w-full h-full flex flex-col snap-center pt-24 pb-8 px-margin-mobile justify-between relative">
+<div class="flex-grow flex flex-col items-center justify-center space-y-lg relative">
+<!-- Image Wrapper -->
+<div class="relative w-full max-w-[280px] aspect-square rounded-[32px] overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-tertiary-fixed-dim/10 rounded-[32px] z-10 mix-blend-multiply"></div>
+<img class="object-cover w-full h-full absolute inset-0 z-0" data-alt="A captivating digital illustration of a glowing, magical riddle box opening up with stylized African patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjgpl2CMRTRmlLwvGYbanOCG8Gi359dgLhh8KtvBXVBHp6CtISkU5UG7k2rdZycF8pNaGzcBEUtgaHCF6TzYrvRCFcG4HvsdpfMCvCxG9pHPODHqIL_wg4d3-WgB_xmKYeTMNAI70aMfKVpSozmT_6fkgU5tisJAjuYKkR1rVOG4sT8TX3XEiBbzD04IK7bmhopNdzkZKteVY4DpHZRmbvEatiSbXndjLgAGgsP8R8afzQzUAzvhYGfUsmXaWmqLOk2EgsFmkgF0k"/>
+</div>
+<div class="text-center space-y-sm px-4">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Solve the Riddles</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Challenge your mind with traditional puzzles. Uncover the hidden meanings and connect with the cleverness of ancestors.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Controls -->
+<div class="w-full px-margin-mobile pb-12 pt-4 bg-white z-10 flex flex-col items-center space-y-6 shrink-0">
+<!-- Page Indicators -->
+<div class="flex space-x-2">
+<div class="dot w-6 h-2 rounded-full bg-secondary transition-all duration-300"></div>
+<div class="dot w-2 h-2 rounded-full bg-on-surface-variant/30 transition-all duration-300"></div>
+<div class="dot w-2 h-2 rounded-full bg-on-surface-variant/30 transition-all duration-300"></div>
+</div>
+<!-- Action Button -->
+<button class="w-full max-w-[300px] h-[56px] bg-primary text-on-primary rounded-xl text-label-md font-label-md shadow-lg active:scale-98 transition-all duration-200 flex items-center justify-center space-x-2" id="nextBtn">
+<span>Next</span>
+<span class="material-symbols-outlined text-[20px] text-white">arrow_forward</span>
+</button>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('carousel');
+            const nextBtn = document.getElementById('nextBtn');
+            const skipBtn = document.getElementById('skipBtn');
+            const dots = document.querySelectorAll('.dot');
+            const slides = document.querySelectorAll('section');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            const updateUI = () => {
+                // Update dots
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.remove('bg-on-surface-variant/30');
+                        dot.classList.add('bg-secondary', 'w-6');
+                    } else {
+                        dot.classList.remove('bg-secondary', 'w-6');
+                        dot.classList.add('bg-on-surface-variant/30', 'w-2');
+                    }
+                });
+
+                // Update Button Text
+                if (currentSlide === totalSlides - 1) {
+                    nextBtn.innerHTML = `<span>Get Started</span><span class="material-symbols-outlined text-[20px] text-white">explore</span>`;
+                } else {
+                    nextBtn.innerHTML = `<span>Next</span><span class="material-symbols-outlined text-[20px] text-white">arrow_forward</span>`;
+                }
+            };
+
+            carousel.addEventListener('scroll', () => {
+                const scrollPosition = carousel.scrollLeft;
+                const slideWidth = carousel.clientWidth;
+                const newSlideIndex = Math.round(scrollPosition / slideWidth);
+                
+                if (newSlideIndex !== currentSlide && newSlideIndex >= 0 && newSlideIndex < totalSlides) {
+                    currentSlide = newSlideIndex;
+                    updateUI();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    slides[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+                } else {
+                    document.body.style.opacity = '0';
+                    document.body.style.transition = 'opacity 0.5s ease';
+                }
+            });
+
+            skipBtn.addEventListener('click', () => {
+                currentSlide = totalSlides - 1;
+                slides[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+            });
+
+            updateUI();
+        });
+    </script>
+</body></html>
