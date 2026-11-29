@@ -1,3 +1,13 @@
+export const TALE_CATEGORIES = [
+  "L'acceptation de soi et l'utilité de chacun",
+  "L'honnêteté récompensée",
+  'La confiance en soi et le courage',
+  'La coopération',
+  'La dignité du travail',
+] as const;
+
+export type TaleCategory = (typeof TALE_CATEGORIES)[number];
+
 export interface TaleChapter {
   title: string;
   text: string;
@@ -16,7 +26,7 @@ export interface Tale {
   };
   type: string;
   ageRange: string;
-  category: string;
+  category: TaleCategory;
   summary: string;
   content: {
     introduction: string;

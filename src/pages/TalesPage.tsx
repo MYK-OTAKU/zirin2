@@ -2,8 +2,8 @@ import { ArrowLeft, ArrowRight, BookOpen, Clock3, Pause, Play } from 'lucide-rea
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ZirinBrand } from '../components/ui/ZirinBrand';
-import { getTaleCategories, getTales } from '../data/tales';
-import { getTaleCategorySlug } from '../domain/tale';
+import { getTales } from '../data/tales';
+import { getTaleCategorySlug, TALE_CATEGORIES } from '../domain/tale';
 import storyImage from '../assets/illustrations/hero.jpg';
 import childrenImage from '../assets/illustrations/facile.jpg';
 import baobabImage from '../assets/illustrations/moyen.jpg';
@@ -11,23 +11,33 @@ import maskImage from '../assets/illustrations/difficile.jpg';
 
 const storyCovers = [storyImage, childrenImage, baobabImage, maskImage];
 
+const featuredTaleIds = new Set([
+  'conte-001',
+  'conte-003',
+  'conte-002',
+  'conte-005',
+  'conte-013',
+  'conte-016',
+  'conte-024',
+  'conte-societe-026',
+]);
+
 export function TalesPage() {
   const tales = useMemo(() => getTales(), []);
-  const categories = useMemo(() => getTaleCategories(), []);
-  const featuredTales = tales.slice(0, 8);
+  const featuredTales = useMemo(
+    () => tales.filter((tale) => featuredTaleIds.has(tale.id)),
+    [tales],
+  );
   const featuredCarousel = useRef<HTMLUListElement>(null);
   const [carouselPaused, setCarouselPaused] = useState(false);
 
   const mainCategories = useMemo(
     () =>
-      categories
-        .map((name) => ({
-          name,
-          count: tales.filter((tale) => tale.category === name).length,
-        }))
-        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'fr'))
-        .slice(0, 5),
-    [categories, tales],
+      TALE_CATEGORIES.map((name) => ({
+        name,
+        count: tales.filter((tale) => tale.category === name).length,
+      })),
+    [tales],
   );
 
   const scrollFeatured = useCallback((direction: -1 | 1) => {
@@ -187,12 +197,12 @@ export function TalesPage() {
             </h2>
           </div>
 
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5" role="list">
+          <ul className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5" role="list">
             {mainCategories.map((item) => (
-              <li key={item.name}>
+              <li key={item.name} className="h-full">
                 <Link
                   to={`/contes/themes/${getTaleCategorySlug(item.name)}`}
-                  className="flex min-h-11 items-center justify-center rounded-xl border border-zirin-brown/15 bg-white px-3 py-2 text-center text-sm leading-snug font-bold text-zirin-brown transition hover:border-zirin-terracotta/50 hover:bg-zirin-sand/50 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary"
+                  className="flex h-full min-h-11 items-center justify-center rounded-xl border border-zirin-brown/15 bg-white px-3 py-2 text-center text-sm leading-snug font-bold text-zirin-brown transition hover:border-zirin-terracotta/50 hover:bg-zirin-sand/50 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary"
                 >
                   {item.name}
                 </Link>
