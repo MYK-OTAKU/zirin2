@@ -58,7 +58,7 @@ Prévoir `prefers-reduced-motion` : personnage statique, transitions instantané
 
 ## 9. Accessibilité et performance
 Contraste contrôlé, labels explicites, focus visible, navigation clavier, zones tactiles confortables, images optimisées et textes alternatifs.
-Animations non bloquantes, performance mobile prioritaire, aucune dépendance lourde injustifiée.
+Animations non bloquantes, performance mobile prioritaire, aucune dépendance lourde injustifiée. Le feedback des devinettes associe une étoile visuelle à un effet sonore distinct selon la réponse ; l'animation respecte `prefers-reduced-motion`.
 
 ## 10. Gouvernance
 Toute modification de palette, typographie, dock, composants ou animation doit être répercutée dans ce fichier et, si structurante, dans `ARCHITECTURE.md` et `CHANGELOG.md`.

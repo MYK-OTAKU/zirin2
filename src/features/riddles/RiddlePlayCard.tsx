@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Award,
-  CheckCircle2,
   Leaf,
   Eye,
   EyeOff,
@@ -11,9 +10,11 @@ import {
   RefreshCw,
   SlidersHorizontal,
   BookOpen,
-  XCircle,
+  Star,
+  StarOff,
 } from 'lucide-react';
 import type { RiddleLevel } from '../../domain/riddles';
+import { checkRiddleAnswer } from '../../domain/answerMatcher';
 import type { UseRiddleGameReturn } from './useRiddleGame';
 import { africanAudio } from './africanAudio';
 
@@ -82,7 +83,11 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
     if (currentQuestionState.isChecked) return;
     setInputText(option);
     checkAnswer(option);
-    const isCorrect = option.trim().toLowerCase() === currentRiddle.answer.trim().toLowerCase();
+    const isCorrect = checkRiddleAnswer(
+      currentRiddle.id,
+      option,
+      currentRiddle.answer,
+    ).isCorrect;
     if (isCorrect) africanAudio.playSuccessSound();
     else africanAudio.playWrongSound();
   };
@@ -195,9 +200,11 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
               }`}
               role="status"
             >
-              {currentQuestionState.isCorrect
-                ? <CheckCircle2 aria-hidden="true" />
-                : <XCircle aria-hidden="true" />}
+              <span className="riddle-partie-feedback-icon" aria-hidden="true">
+                {currentQuestionState.isCorrect
+                  ? <Star fill="currentColor" />
+                  : <StarOff />}
+              </span>
               <div>
                 <strong>
                   {currentQuestionState.isCorrect

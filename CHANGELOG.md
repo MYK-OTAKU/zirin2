@@ -8,6 +8,11 @@ Toutes les évolutions effectives du produit sont consignées ici ; ne pas confo
 - Modèle de pistes audio avec langue, libellé, narrateur facultatif, indication de voix de synthèse, crédits et droits.
 - Schéma du corpus principal passé en 1.1.0 ; les récits sans média restent sans lecteur et aucun audio fictif n'est ajouté.
 
+### Devinettes
+- Feedback des réponses : étoile animée et effet sonore distinct selon le résultat.
+- Petit espace ajouté entre le contenu des devinettes et le dock de navigation, y compris sur mobile.
+- Bords des panneaux alignés sur ceux du logo et du bouton Explorer.
+
 ### Compatibilité
 - Le champ historique audioUrl reste pris en charge pendant la migration des collections existantes.
 

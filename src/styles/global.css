@@ -1868,7 +1868,7 @@
   isolation: isolate;
   grid-template-rows: 68px minmax(0, 1fr);
   align-items: center;
-  padding: 0 clamp(16px, 2.2vw, 32px) 12px;
+  padding: 0 clamp(16px, 2.2vw, 32px) 24px;
   overflow: visible;
   background: transparent;
 }
@@ -1901,19 +1901,23 @@
 }
 
 .riddles-page.is-game-canvas .riddles-workspace {
+  width: 100%;
+  max-width: 1024px;
   height: 100%;
   min-height: 0;
+  margin: 0 auto;
   align-items: center;
 }
 
 .riddle-partie-layout {
   display: grid;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1400px;
   height: 100%;
   max-height: 820px;
   min-height: 560px;
   grid-template-columns: minmax(330px, 5fr) minmax(440px, 7fr);
+  align-items: stretch;
   gap: 18px;
   margin: 0 auto;
 }
@@ -2339,10 +2343,55 @@
   color: #93000a;
 }
 
+.riddle-partie-feedback-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  animation: riddle-feedback-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.riddle-partie-feedback-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.riddle-partie-feedback.is-correct .riddle-partie-feedback-icon {
+  background: #f3c044;
+  color: #5a3100;
+}
+
+.riddle-partie-feedback.is-wrong .riddle-partie-feedback-icon {
+  background: #f4aaa3;
+  color: #7d1717;
+}
+
 .riddle-partie-feedback div {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+@keyframes riddle-feedback-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-24deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riddle-partie-feedback-icon {
+    animation: none;
+  }
 }
 
 .riddle-partie-answers {
@@ -2598,7 +2647,7 @@
   .riddles-page.is-game-canvas {
     align-items: start;
     grid-template-rows: 58px auto;
-    padding: 0 8px 8px;
+    padding: 0 8px 16px;
   }
 
   .riddles-page.is-game-canvas .riddles-topbar {
@@ -2735,7 +2784,7 @@
     grid-template-rows: 60px minmax(480px, auto);
     align-items: start;
     overflow: visible;
-    padding-bottom: 16px;
+    padding-bottom: 24px;
   }
 
   .riddles-page.is-game-canvas .riddles-topbar {
