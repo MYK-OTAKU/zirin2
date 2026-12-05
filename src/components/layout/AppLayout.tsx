@@ -10,6 +10,7 @@ interface AppLayoutProps {
 export function AppLayout({ children }: AppLayoutProps) {
   const { pathname } = useLocation();
   const isFullBleed = pathname === '/' || pathname === '/contact';
+  const isRiddlesPage = pathname === '/devinettes';
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-zirin-ivory text-zirin-ink">
@@ -22,8 +23,10 @@ export function AppLayout({ children }: AppLayoutProps) {
 
       <main
         id="main-content"
-        className={`zirin-main-scroll relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${
-          isFullBleed ? 'pb-0 lg:overflow-hidden' : 'pb-24'
+        className={`zirin-main-scroll relative flex min-h-0 flex-1 flex-col ${
+          isRiddlesPage
+            ? 'riddles-main-scroll overflow-x-hidden overflow-y-auto pb-[72px]'
+            : `overflow-x-hidden overflow-y-auto ${isFullBleed ? 'pb-0 lg:overflow-hidden' : 'pb-24'}`
         }`}
       >
         <PageTransition>{children}</PageTransition>

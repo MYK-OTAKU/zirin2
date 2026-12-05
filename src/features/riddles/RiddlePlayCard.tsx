@@ -1,47 +1,39 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
   CheckCircle2,
-  ChevronLeft,
+  Leaf,
   Eye,
-  HelpCircle,
-  RotateCcw,
-  Volume2,
-  VolumeX,
+  EyeOff,
+  Lightbulb,
+  Puzzle,
+  RefreshCw,
+  SlidersHorizontal,
+  BookOpen,
+  XCircle,
 } from 'lucide-react';
-import { ActionButton } from '../../components/ui/Button';
-import {
-  AdinkraNyansapo,
-  BogolanBackground,
-  MalianFrieze,
-  MalianToronAccent,
-} from '../../components/ui/AfricanDecorations';
-import {
-  PuzzledThinkerArt,
-  SuccessCelebrationArt,
-} from '../../components/ui/FeedbackAfricanIllustrations';
+import type { RiddleLevel } from '../../domain/riddles';
 import type { UseRiddleGameReturn } from './useRiddleGame';
 import { africanAudio } from './africanAudio';
 
-import facileImg from '../../assets/images/devinettes/facile.jpg';
-import moyenImg from '../../assets/images/devinettes/moyen.jpg';
-import difficileImg from '../../assets/images/devinettes/difficile.jpg';
-import reussiteImg from '../../assets/images/devinettes/reussite.jpg';
-
 interface RiddlePlayCardProps {
   game: UseRiddleGameReturn;
-  onBackToMenu: () => void;
 }
 
-const LEVEL_THUMBNAILS = {
-  facile: facileImg,
-  moyen: moyenImg,
-  difficile: difficileImg,
+const DECKS = [
+  { name: 'Nature & Monde', detail: 'Éléments et vie', icon: Leaf, numeral: 'I' },
+  { name: 'Logique & Esprit', detail: 'Paradoxes et déduction', icon: Puzzle, numeral: 'II' },
+  { name: 'Objets & Mots', detail: 'Quotidien et langage', icon: BookOpen, numeral: 'III' },
+] as const;
+
+const LEVEL_LABELS: Record<RiddleLevel, string> = {
+  facile: 'Facile',
+  moyen: 'Moyen',
+  difficile: 'Difficile',
 };
 
-export function RiddlePlayCard({ game, onBackToMenu }: RiddlePlayCardProps) {
+export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
   const {
     level,
     currentIndex,
@@ -51,451 +43,318 @@ export function RiddlePlayCard({ game, onBackToMenu }: RiddlePlayCardProps) {
     currentInputText,
     setInputText,
     checkAnswer,
-    revealAnswer,
-    goToNext,
-    goToPrevious,
-    canGoPrevious,
-    isLastQuestion,
+    jumpToIndex,
     sessionScore,
     restartGame,
+    resumeOrStartGame,
   } = game;
 
-  const [isMuted, setIsMuted] = useState(() => africanAudio.getIsMuted());
-  const [playMode, setPlayMode] = useState<'text' | 'qcm'>('text');
-
-  const handleToggleSound = () => {
-    const next = africanAudio.toggleMute();
-    setIsMuted(next);
-  };
-
-  const handleVerify = () => {
-    if (!currentQuestionState.isChecked && currentInputText.trim()) {
-      checkAnswer();
-      // Audio feedback trigger
-      setTimeout(() => {
-        // Evaluate immediately after hook state update
-        if (currentInputText.trim().toLowerCase().includes(currentRiddle?.answer.trim().toLowerCase() || '')) {
-          africanAudio.playSuccessSound();
-        } else {
-          africanAudio.playWrongSound();
-        }
-      }, 50);
-    }
-  };
-
-  const handleReveal = () => {
-    revealAnswer();
-    africanAudio.playWrongSound();
-  };
-
-  const handleNextWithSound = () => {
-    goToNext();
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    handleVerify();
-  };
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [choicesVisible, setChoicesVisible] = useState(true);
+  const [finished, setFinished] = useState(false);
 
   if (!currentRiddle) {
+    return <section className="riddle-partie-empty">Aucune devinette disponible.</section>;
+  }
+
+  const deckStart = deckIndex * 5;
+  const deckPosition = Math.max(0, Math.min(4, currentIndex - deckStart));
+  const scoreOutOfDeck = sessionScore;
+
+  const selectLevel = (nextLevel: RiddleLevel) => {
+    setDeckIndex(0);
+    setHintVisible(false);
+    setChoicesVisible(true);
+    setFinished(false);
+    resumeOrStartGame(nextLevel);
+  };
+
+  const selectDeck = (nextDeck: number) => {
+    setDeckIndex(nextDeck);
+    setHintVisible(false);
+    setChoicesVisible(true);
+    setFinished(false);
+    jumpToIndex(nextDeck * 5);
+  };
+
+  const selectChoice = (option: string) => {
+    if (currentQuestionState.isChecked) return;
+    setInputText(option);
+    checkAnswer(option);
+    const isCorrect = option.trim().toLowerCase() === currentRiddle.answer.trim().toLowerCase();
+    if (isCorrect) africanAudio.playSuccessSound();
+    else africanAudio.playWrongSound();
+  };
+
+  const restart = () => {
+    setDeckIndex(0);
+    setHintVisible(false);
+    setChoicesVisible(true);
+    setFinished(false);
+    restartGame();
+  };
+
+  const goNext = () => {
+    if (!currentQuestionState.isChecked) return;
+    setHintVisible(false);
+    setChoicesVisible(true);
+    if (deckPosition >= 4) setFinished(true);
+    else jumpToIndex(deckStart + deckPosition + 1);
+  };
+
+  const answerHint = currentRiddle.answer.replace(/[.!?]+$/, '').trim();
+  const hintText = answerHint
+    ? `Observe la réponse demandée : elle commence par « ${answerHint.charAt(0)} ».`
+    : 'Prends ton temps et relis chaque mot de l’énigme.';
+
+  if (finished) {
     return (
-      <div className="relative overflow-hidden rounded-3xl border-2 border-zirin-gold-warm/40 bg-[#FFFDF9] p-8 text-center shadow-lg">
-        <BogolanBackground className="text-zirin-brown/5" />
-        <p className="text-zirin-ink-muted">Aucune devinette disponible.</p>
-        <ActionButton variant="secondary" onClick={onBackToMenu} className="mt-4">
-          Retour au menu
-        </ActionButton>
-      </div>
+      <article className="riddle-partie-layout riddle-partie-finished" aria-label="Bilan de la série">
+        <section className="riddle-console">
+          <ConsoleHeader />
+          <LevelTabs level={level} onSelectLevel={selectLevel} />
+          <DeckList deckIndex={deckIndex} level={level} onSelectDeck={selectDeck} />
+          <ConsoleFooter />
+        </section>
+        <section className="riddle-partie-card" role="status">
+          <Award aria-hidden="true" />
+          <h1>Partie Devinette</h1>
+          <p>Série terminée ! Vous avez obtenu {scoreOutOfDeck} point(s) sur cette partie.</p>
+          <button type="button" onClick={restart}>
+            <RefreshCw aria-hidden="true" />
+            Recommencer
+          </button>
+        </section>
+      </article>
     );
   }
 
-  const progressPercent = Math.round(((currentIndex + 1) / totalInLevel) * 100);
-
-  const levelTheme =
-    level === 'facile'
-      ? {
-          label: 'Facile',
-          subtitle: 'Pour commencer en douceur',
-          pointsLabel: '+1 point',
-          border: 'border-emerald-500/60',
-          badgeBg: 'bg-emerald-800 text-white',
-          glow: 'from-emerald-500/20',
-          progressGrad: 'from-emerald-600 to-zirin-gold-warm',
-          accentColor: 'text-emerald-800',
-        }
-      : level === 'moyen'
-        ? {
-            label: 'Moyen',
-            subtitle: 'Mets ton intelligence à l\'épreuve',
-            pointsLabel: '+2 points',
-            border: 'border-amber-500/60',
-            badgeBg: 'bg-[#B37400] text-white',
-            glow: 'from-amber-500/20',
-            progressGrad: 'from-[#C27D00] to-zirin-terracotta',
-            accentColor: 'text-amber-900',
-          }
-        : {
-            label: 'Difficile',
-            subtitle: 'Réservé aux grands esprits',
-            pointsLabel: '+3 points',
-            border: 'border-zirin-terracotta/70',
-            badgeBg: 'bg-zirin-red-trad text-white',
-            glow: 'from-zirin-terracotta/20',
-            progressGrad: 'from-zirin-terracotta to-zirin-red-deep',
-            accentColor: 'text-zirin-red-trad',
-          };
-
-  const thumbnailImg = LEVEL_THUMBNAILS[level];
-
   return (
-    <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 animate-in fade-in duration-300">
-      {/* Top Navigation & Status Bar */}
-      <div className="flex w-full flex-col items-stretch gap-3">
-        <button
-          type="button"
-          onClick={onBackToMenu}
-          className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-zirin-brown/20 bg-white/85 px-4 py-2 text-xs font-bold text-zirin-brown shadow-xs backdrop-blur-sm transition-all hover:border-zirin-terracotta hover:bg-zirin-sand hover:text-zirin-terracotta"
-        >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-          <span>Toutes les catégories</span>
-        </button>
+    <article className="riddle-partie-layout" aria-label="Partie de devinettes">
+      <section className="riddle-console" aria-label="Choix du recueil">
+        <ConsoleHeader />
+        <LevelTabs level={level} onSelectLevel={selectLevel} />
+        <DeckList deckIndex={deckIndex} level={level} onSelectDeck={selectDeck} />
+        <ConsoleFooter />
+      </section>
 
-        <div className="flex w-full flex-col items-stretch gap-2">
-          {/* Sound Toggle */}
-          <button
-            type="button"
-            onClick={handleToggleSound}
-            className="flex min-h-11 w-full items-center justify-center rounded-full border border-zirin-brown/20 bg-white/85 text-zirin-brown shadow-xs transition hover:bg-zirin-sand"
-            title={isMuted ? 'Activer le son' : 'Couper le son'}
-            aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
-          >
-            {isMuted ? <VolumeX className="h-4 w-4 text-rose-500" /> : <Volume2 className="h-4 w-4 text-emerald-600" />}
-          </button>
-
-          {/* Score Badge */}
-          <div className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-zirin-gold-warm/40 bg-gradient-to-r from-zirin-sand/80 to-[#FFF9F0] px-4 py-1.5 text-xs font-black text-zirin-brown-deep shadow-xs">
-            <Award className="h-4 w-4 text-zirin-terracotta" />
-            <span>Score : <strong className="text-zirin-terracotta">{sessionScore}</strong> pts</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={restartGame}
-            title="Recommencer ce niveau"
-            className="flex min-h-11 w-full items-center justify-center rounded-full border border-zirin-brown/20 bg-white/85 text-zirin-brown shadow-xs transition hover:border-zirin-terracotta hover:bg-zirin-sand"
-            aria-label="Recommencer ce niveau"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Main Central Riddle Card with Bogolan Border */}
-      <article
-        className={`relative w-full min-w-0 overflow-hidden rounded-3xl border-2 ${levelTheme.border} bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EC] to-[#F5EBE0] p-6 shadow-xl backdrop-blur-sm sm:p-10`}
-      >
-        <BogolanBackground className="text-zirin-brown/5" />
-
-        {/* Decorative Top Bar with Bogolan Craft motif */}
-        <div className="relative z-10 flex flex-col gap-4">
-          <div className="flex flex-col items-start gap-3">
-            <div className="flex w-full flex-col items-start gap-2">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider shadow-xs ${levelTheme.badgeBg}`}
-              >
-                <AdinkraNyansapo className="h-3.5 w-3.5 fill-current" />
-                <span>Niveau {levelTheme.label}</span>
-              </span>
-              <span className="rounded-full border border-zirin-brown/20 bg-white/80 px-2.5 py-0.5 text-xs font-bold text-zirin-brown">
-                {levelTheme.pointsLabel}
-              </span>
+      <section className="riddle-partie-card" aria-labelledby="partie-title">
+        <header className="riddle-partie-header">
+          <div className="riddle-partie-heading">
+            <div className="riddle-casino-icon" aria-hidden="true">
+              <SlidersHorizontal />
             </div>
-
-            <div className="flex w-full flex-col items-start gap-2">
-              <span className="text-xs font-bold text-zirin-brown">Énigme</span>
-              <span className="rounded-full bg-zirin-sand-strong px-3 py-0.5 text-xs font-black text-zirin-brown-deep shadow-xs">
-                {currentIndex + 1} / {totalInLevel}
-              </span>
+            <div>
+              <h1 id="partie-title">Partie Devinette</h1>
+              <p>
+                {LEVEL_LABELS[level]} · Série {DECKS[deckIndex]!.numeral} —
+                {' '}Devinette {deckPosition + 1} sur 5
+              </p>
             </div>
           </div>
+          <div className="riddle-partie-badges">
+            <span>#{String(currentRiddle.originalId).padStart(2, '0')}</span>
+            <span><Award aria-hidden="true" /> {sessionScore} / {totalInLevel}</span>
+          </div>
+        </header>
 
-          {/* Golden Progress Bar */}
-          <div
-            className="h-2.5 w-full overflow-hidden rounded-full border border-zirin-brown/20 bg-zirin-sand/80 p-0.5 shadow-inner"
-            role="progressbar"
-            aria-valuenow={progressPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`Progression : ${currentIndex + 1} sur ${totalInLevel}`}
-          >
+        <div className="riddle-partie-question">
+          <p>« {currentRiddle.question} »</p>
+
+          <div className="riddle-partie-tools">
+            <button
+              type="button"
+              aria-pressed={hintVisible}
+              onClick={() => setHintVisible((visible) => !visible)}
+            >
+              <Lightbulb aria-hidden="true" />
+              {hintVisible ? 'Masquer l’indice' : 'Afficher l’indice'}
+            </button>
+            <button
+              type="button"
+              aria-pressed={!choicesVisible}
+              onClick={() => setChoicesVisible((visible) => !visible)}
+            >
+              {choicesVisible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+              {choicesVisible ? 'Mode réflexion' : 'Afficher choix'}
+            </button>
+          </div>
+
+          {hintVisible && (
+            <div className="riddle-partie-hint" role="status">
+              <Lightbulb aria-hidden="true" />
+              <span>{hintText}</span>
+            </div>
+          )}
+
+          {currentQuestionState.isChecked && (
             <div
-              className={`h-full rounded-full bg-gradient-to-r ${levelTheme.progressGrad} transition-all duration-500 shadow-xs`}
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-        </div>
-
-        {/* Subtle Decorative Frieze */}
-        <div className="relative z-10 my-3 opacity-60">
-          <MalianFrieze className="text-zirin-gold-warm" />
-        </div>
-
-        {/* Central Layout: Level Decorative Artwork + Question */}
-        <div className="relative z-10 my-6 flex flex-col items-center text-center sm:my-8">
-          {/* Decorative Level Miniature Emblem */}
-          <div className="mb-4 h-16 w-16 overflow-hidden rounded-2xl border-2 border-zirin-gold-warm/50 shadow-md">
-            <img
-              src={thumbnailImg}
-              alt={`Emblème ${level}`}
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="inline-flex items-center justify-center gap-2">
-            <MalianToronAccent className="text-zirin-terracotta/70" />
-            <p className="text-xs font-black tracking-widest text-zirin-terracotta uppercase">
-              Parole de sagesse
-            </p>
-            <MalianToronAccent className="text-zirin-terracotta/70 rotate-180" />
-          </div>
-
-          <h2 className="mt-4 text-2xl font-black leading-relaxed text-zirin-brown-deep sm:text-3xl lg:text-4xl font-display">
-            « {currentRiddle.question} »
-          </h2>
-        </div>
-
-        {/* Mode Selector Toggle: Saisie Libre vs QCM (4 choix) */}
-        <div className="relative z-10 mb-5 flex w-full flex-col items-stretch">
-          <div className="flex w-full flex-col items-stretch gap-1 rounded-2xl border border-zirin-brown/20 bg-white/80 p-1 text-xs font-bold shadow-xs">
-            <button
-              type="button"
-              onClick={() => setPlayMode('text')}
-              className={`min-h-11 w-full rounded-xl px-3.5 py-1.5 transition ${
-                playMode === 'text'
-                  ? 'bg-zirin-brown text-white shadow-xs'
-                  : 'text-zirin-brown hover:bg-zirin-sand'
+              className={`riddle-partie-feedback ${
+                currentQuestionState.isCorrect ? 'is-correct' : 'is-wrong'
               }`}
+              role="status"
             >
-              ✍️ Saisie libre
-            </button>
-            <button
-              type="button"
-              onClick={() => setPlayMode('qcm')}
-              className={`min-h-11 w-full rounded-xl px-3.5 py-1.5 transition ${
-                playMode === 'qcm'
-                  ? 'bg-zirin-brown text-white shadow-xs'
-                  : 'text-zirin-brown hover:bg-zirin-sand'
-              }`}
-            >
-              🔤 4 Choix (QCM)
-            </button>
-          </div>
+              {currentQuestionState.isCorrect
+                ? <CheckCircle2 aria-hidden="true" />
+                : <XCircle aria-hidden="true" />}
+              <div>
+                <strong>
+                  {currentQuestionState.isCorrect
+                    ? 'Bonne réponse !'
+                    : `Pas tout à fait — Réponse : ${currentRiddle.answer}`}
+                </strong>
+                {currentQuestionState.isCorrect && (
+                  <span>+{currentRiddle.points} point{currentRiddle.points > 1 ? 's' : ''}</span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* User Input Form */}
-        <form onSubmit={handleSubmit} className="relative z-10 mx-auto flex w-full min-w-0 max-w-xl flex-col gap-4">
-          <label htmlFor="user-answer-input" className="sr-only">
-            Votre proposition de réponse
-          </label>
-
-          {playMode === 'text' ? (
-            <div className="relative">
-              <input
-                id="user-answer-input"
-                type="text"
-                autoComplete="off"
-                value={currentInputText}
-                onChange={(e) => setInputText(e.target.value)}
-                placeholder="Tapez votre réponse ici (ex: le soleil, le baobab...)"
-                className="w-full rounded-2xl border-2 border-zirin-brown/20 bg-[#FCF8F2] px-5 py-4 text-base font-semibold text-zirin-brown-deep placeholder:text-zirin-ink-muted/50 shadow-inner transition focus:border-zirin-terracotta focus:bg-white focus:outline-none focus:ring-4 focus:ring-zirin-gold-warm/30 sm:text-lg"
-              />
+        <div className="riddle-partie-answers">
+          {!choicesVisible ? (
+            <div className="riddle-partie-hidden-choices">
+              <span>Réfléchissez d’abord avant de révéler les quatre propositions.</span>
+              <button type="button" onClick={() => setChoicesVisible(true)}>
+                Révéler les choix
+              </button>
             </div>
           ) : (
-            /* 4 Propositions plausibles (QCM) */
-            <div className="flex w-full min-w-0 flex-col gap-2.5">
-              {currentRiddle.options.map((option, idx) => {
-                const label = ['A', 'B', 'C', 'D'][idx] ?? `${idx + 1}`;
-                const isSelected = currentInputText === option;
+            <div className="riddle-partie-options">
+              {currentRiddle.options.map((option, index) => {
+                const selected = currentInputText === option;
+                const correct = option.trim().toLowerCase() === currentRiddle.answer.trim().toLowerCase();
+                const checked = currentQuestionState.isChecked;
+                const stateClass = checked
+                  ? correct
+                    ? 'is-correct'
+                    : selected
+                      ? 'is-wrong'
+                      : 'is-muted'
+                  : selected
+                    ? 'is-selected'
+                    : '';
+
                 return (
                   <button
-                    key={`${currentRiddle.id}-opt-${idx}`}
+                    key={`${currentRiddle.id}-${option}`}
                     type="button"
-                    onClick={() => setInputText(option)}
-                    className={`flex min-h-14 w-full min-w-0 items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all ${
-                      isSelected
-                        ? 'border-zirin-terracotta bg-zirin-sand/90 text-zirin-brown-deep ring-2 ring-zirin-gold-warm/40 font-bold'
-                        : 'border-zirin-brown/15 bg-white/80 text-zirin-brown hover:border-zirin-brown/30 hover:bg-zirin-sand/40'
-                    }`}
+                    disabled={checked}
+                    aria-pressed={selected}
+                    onClick={() => selectChoice(option)}
+                    className={stateClass}
                   >
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${
-                        isSelected
-                          ? 'bg-zirin-terracotta text-white'
-                          : 'bg-zirin-sand text-zirin-brown'
-                      }`}
-                    >
-                      {label}
-                    </span>
-                    <span className="min-w-0 flex-1 break-words text-sm font-semibold">{option}</span>
+                    <span>{String.fromCharCode(65 + index)}</span>
+                    <strong>{option}</strong>
                   </button>
                 );
               })}
             </div>
           )}
 
-          {/* African Styled Buttons:
-              1. « Vérifier ma réponse » :
-                 - Fond vert profond
-                 - Icône de validation
-                 - Animation de pression au clic
-              2. « Voir la réponse » :
-                 - Couleur jaune or
-                 - Icône œil
-                 - Apparition progressive de la réponse
-          */}
-          <div className="flex w-full flex-col items-stretch gap-3.5 pt-2">
-            {/* Bouton 1: Vérifier ma réponse */}
+          <footer>
+            <button type="button" className="riddle-restart-button" onClick={restart}>
+              <RefreshCw aria-hidden="true" />
+              Recommencer
+            </button>
             <button
               type="button"
-              onClick={handleVerify}
-              disabled={!currentInputText.trim()}
-              className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-zirin-forest px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-950/20 transition-all duration-150 hover:bg-zirin-forest-light active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+              className="riddle-next-button"
+              disabled={!currentQuestionState.isChecked}
+              onClick={goNext}
             >
-              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-              <span>Vérifier ma réponse</span>
+              {deckPosition === 4 ? 'Terminer la série' : 'Devinette suivante'}
+              <ArrowRight aria-hidden="true" />
             </button>
-
-            {/* Bouton 2: Voir la réponse */}
-            <button
-              type="button"
-              onClick={handleReveal}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#D4AF37] bg-gradient-to-r from-zirin-gold-warm to-[#D4AF37] px-6 py-3.5 text-sm font-extrabold text-[#1A1412] shadow-md transition-all duration-150 hover:from-[#D4AF37] hover:to-[#B8860B] active:scale-95"
-            >
-              <Eye className="h-4 w-4" aria-hidden="true" />
-              <span>Voir la réponse</span>
-            </button>
-          </div>
-        </form>
-
-        {/* Feedback Section with specific African Illustrations:
-            - Animation de célébration en cas de bonne réponse (Image Réussite)
-            - Animation humoristique en cas de mauvaise réponse (Image Pensif)
-        */}
-        {currentQuestionState.isChecked && (
-          <div
-            className={`relative z-10 mx-auto mt-6 w-full min-w-0 overflow-hidden rounded-3xl border-2 p-5 text-sm transition-all sm:text-base animate-in fade-in duration-300 shadow-lg ${
-              currentQuestionState.isCorrect
-                ? 'border-emerald-500 bg-gradient-to-br from-emerald-50 to-[#F2F8F4] text-emerald-950'
-                : currentQuestionState.revealed
-                  ? 'border-zirin-gold-warm/60 bg-gradient-to-br from-[#FFF9EE] to-zirin-sand/50 text-zirin-brown-deep'
-                  : 'border-amber-400 bg-gradient-to-br from-amber-50 to-[#FFF7ED] text-amber-950'
-            }`}
-            role="status"
-          >
-            <div className="flex flex-col items-center gap-4">
-              {/* Illustrated Badge Thumbnail */}
-              <div className="relative mx-auto h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-zirin-gold-warm/50 shadow-md sm:mx-0">
-                {currentQuestionState.isCorrect ? (
-                  <img
-                    src={reussiteImg}
-                    alt="Victoire festive"
-                    className="h-full w-full object-cover animate-pulse"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                ) : (
-                  <PuzzledThinkerArt className="h-full w-full object-cover" />
-                )}
-                {currentQuestionState.isCorrect && (
-                  <SuccessCelebrationArt className="h-full w-full object-cover" />
-                )}
-              </div>
-
-              <div className="w-full min-w-0 text-center">
-                <div className="flex flex-col items-center gap-2">
-                  {currentQuestionState.isCorrect ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-xs font-black text-white">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>Félicitations, bonne réponse !</span>
-                    </span>
-                  ) : currentQuestionState.revealed ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-zirin-brown px-3 py-1 text-xs font-black text-white">
-                      <Eye className="h-4 w-4" />
-                      <span>Solution officielle de la tradition</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 text-xs font-black text-white">
-                      <HelpCircle className="h-4 w-4" />
-                      <span>Ce n’est pas tout à fait cela !</span>
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-2 text-sm leading-relaxed">
-                  {currentQuestionState.isCorrect ? (
-                    <>
-                      Excellente intuition ! Vous avez trouvé :{' '}
-                      <strong className="underline underline-offset-2">
-                        {currentRiddle.answer}
-                      </strong>
-                      . Vous remportez{' '}
-                      <strong className="text-emerald-900 font-black">
-                        +{currentRiddle.points} point{currentRiddle.points > 1 ? 's' : ''}
-                      </strong>{' '}
-                      !
-                    </>
-                  ) : currentQuestionState.revealed ? (
-                    <>
-                      La solution ancestrale transmise est :{' '}
-                      <strong className="font-black text-zirin-brown-deep underline underline-offset-2">
-                        {currentRiddle.answer}
-                      </strong>
-                      .
-                    </>
-                  ) : (
-                    <>
-                      Ne vous découragez pas ! Tentez une autre formulation, ou
-                      cliquez sur « Voir la réponse » pour découvrir l’énigme.
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Bottom Navigation Buttons:
-            - « Devinette précédente »
-            - « Devinette suivante » (Fond orange, icône flèche, transition latérale)
-        */}
-        <div className="relative z-10 mt-8 flex w-full flex-col items-stretch gap-3 border-t-2 border-zirin-brown/15 pt-6">
-          <button
-            type="button"
-            onClick={goToPrevious}
-            disabled={!canGoPrevious}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-zirin-brown/20 bg-white/90 px-5 py-2.5 text-sm font-bold text-zirin-brown transition hover:border-zirin-terracotta hover:bg-zirin-sand disabled:pointer-events-none disabled:opacity-30"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Devinette précédente</span>
-          </button>
-
-          {/* Bouton Devinette suivante :
-              - Fond orange
-              - Icône flèche
-              - Transition latérale
-          */}
-          <button
-            type="button"
-            onClick={handleNextWithSound}
-            className="group flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-zirin-primary px-7 py-2.5 text-sm font-black text-white shadow-md shadow-zirin-primary/25 transition-all duration-200 hover:bg-zirin-primary-hover hover:shadow-lg active:scale-95"
-          >
-            <span>{isLastQuestion ? 'Voir les résultats du niveau' : 'Devinette suivante'}</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </button>
+          </footer>
         </div>
-      </article>
+      </section>
+    </article>
+  );
+}
+
+function ConsoleHeader() {
+  return (
+    <header className="riddle-console-header">
+      <div>
+        <SlidersHorizontal aria-hidden="true" />
+        <h2>Choix du Recueil</h2>
+      </div>
+      <span>45 énigmes</span>
+    </header>
+  );
+}
+
+function LevelTabs({
+  level,
+  onSelectLevel,
+}: {
+  level: RiddleLevel;
+  onSelectLevel: (level: RiddleLevel) => void;
+}) {
+  return (
+    <div className="riddle-console-level">
+      <span>Niveau de difficulté</span>
+      <div role="tablist" aria-label="Niveaux de difficulté">
+        {(['facile', 'moyen', 'difficile'] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            role="tab"
+            aria-selected={level === item}
+            onClick={() => onSelectLevel(item)}
+            className={level === item ? 'is-selected' : ''}
+          >
+            {LEVEL_LABELS[item]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DeckList({
+  deckIndex,
+  level,
+  onSelectDeck,
+}: {
+  deckIndex: number;
+  level: RiddleLevel;
+  onSelectDeck: (index: number) => void;
+}) {
+  return (
+    <div className="riddle-console-decks">
+      <span>Séries disponibles</span>
+      {DECKS.map((deck, index) => {
+        const Icon = deck.icon;
+        return (
+          <button
+            key={deck.numeral}
+            type="button"
+            className={deckIndex === index ? 'is-active' : ''}
+            aria-pressed={deckIndex === index}
+            onClick={() => onSelectDeck(index)}
+            aria-label={`Niveau ${LEVEL_LABELS[level]}, série ${deck.numeral} : ${deck.name}`}
+          >
+            <span className="riddle-deck-icon"><Icon aria-hidden="true" /></span>
+            <span className="riddle-deck-copy">
+              <strong><b>{deck.numeral}</b> {deck.name}</strong>
+              <small>5 devinettes · {deck.detail}</small>
+            </span>
+            <span className="riddle-deck-status">{deckIndex === index ? 'Active' : 'Prête'}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function ConsoleFooter() {
+  return (
+    <div className="riddle-console-footer">
+      <Lightbulb aria-hidden="true" />
+      <span>Sélectionnez un niveau puis une série pour jouer à droite.</span>
     </div>
   );
 }

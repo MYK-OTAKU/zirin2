@@ -1,72 +1,107 @@
-import { useState } from 'react';
-import { Target } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BookOpen, RotateCcw, Target } from 'lucide-react';
 import { ZirinBrand } from '../components/ui/ZirinBrand';
+import { HomeBackdrop } from '../components/ui/HomeBackdrop';
 import type { RiddleLevel } from '../domain/riddles';
-import { RiddleHubView } from '../features/riddles/RiddleHubView';
+import { RiddleLibraryView } from '../features/riddles/RiddleLibraryView';
 import { RiddlePlayCard } from '../features/riddles/RiddlePlayCard';
 import { RiddleResultsView } from '../features/riddles/RiddleResultsView';
 import { useRiddleGame } from '../features/riddles/useRiddleGame';
 
 export function RiddlesPage() {
-  const [activeView, setActiveView] = useState<'hub' | 'play'>('hub');
+  const [activeView, setActiveView] = useState<'game' | 'library' | 'results'>('game');
   const game = useRiddleGame('facile');
-  const { resumeOrStartGame, isFinished, stats, resetAllStats } = game;
+  const { resumeOrStartGame, isFinished, stats } = game;
+
+  useEffect(() => {
+    if (isFinished) setActiveView('results');
+  }, [isFinished]);
 
   const handleSelectLevel = (level: RiddleLevel) => {
     resumeOrStartGame(level);
-    setActiveView('play');
-  };
-
-  const handleBackToHub = () => {
-    setActiveView('hub');
+    setActiveView('game');
   };
 
   return (
-    <section className="mx-auto flex w-full min-w-0 min-h-full max-w-6xl flex-col px-4 pt-4 pb-28 sm:px-8 sm:pt-6">
-      {/* Brand & navigation bar */}
-      <header className="flex w-full min-w-0 flex-col items-start gap-3 border-b border-zirin-brown/10 pb-4">
-        <div className="flex w-full items-center justify-between">
-          <ZirinBrand />
-          <ZirinBrand />
-        </div>
-
-        <div className="flex w-full flex-col items-start gap-2">
-          {activeView === 'play' ? (
+    <section className={`riddles-page ${activeView === 'game' ? 'is-game-canvas' : ''}`}>
+      {activeView === 'game' && <HomeBackdrop className="riddles-page-backdrop" />}
+      <header className="riddles-topbar">
+        {activeView === 'game' ? (
+          <>
+            <ZirinBrand className="riddles-home-brand" />
             <button
               type="button"
-              onClick={handleBackToHub}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zirin-brown/15 bg-zirin-sand/70 px-3.5 py-1 text-xs font-semibold text-zirin-brown transition hover:bg-zirin-sand"
+              className="riddles-explore-link group inline-flex items-center gap-2.5 rounded-full border border-zirin-brown/15 bg-zirin-ivory/90 py-1.5 pr-4 pl-2 text-sm font-semibold text-zirin-brown shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-zirin-primary/40 hover:bg-zirin-ivory hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zirin-primary"
+              onClick={() => setActiveView('library')}
             >
-              <Target className="h-3.5 w-3.5 text-zirin-primary" aria-hidden="true" />
-              <span>Toutes les catégories</span>
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-zirin-primary/15 text-zirin-primary transition-transform duration-200 group-hover:scale-105"
+              >
+                <BookOpen className="h-4 w-4" />
+              </span>
+              <span>Explorer toutes les devinettes</span>
             </button>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zirin-brown/15 bg-zirin-sand/60 px-3.5 py-1 text-xs font-semibold text-zirin-brown">
-              <Target className="h-3.5 w-3.5 text-zirin-primary" aria-hidden="true" />
-              <span>Espace Devinettes</span>
-            </span>
-          )}
-        </div>
+          </>
+        ) : (
+          <>
+            <div className="riddles-brand">
+              <ZirinBrand className="riddles-brand-link" />
+              <span className="riddles-brand-divider" aria-hidden="true" />
+              <div className="riddles-title-wrap">
+                <span className="riddles-eyebrow">Patrimoine oral d’Afrique</span>
+                <h1 className="riddles-page-title">Devinettes</h1>
+              </div>
+            </div>
+            <div className="riddles-topbar-actions">
+              <span className="riddles-stat-pill">
+                <Target aria-hidden="true" />
+                {stats.solvedRiddleIds.length} / 45 trouvées
+              </span>
+              <button
+                type="button"
+                className="riddles-library-button"
+                onClick={() =>
+                  setActiveView(
+                    activeView === 'library'
+                      ? isFinished
+                        ? 'results'
+                        : 'game'
+                      : 'library',
+                  )
+                }
+              >
+                {activeView === 'library' ? (
+                  <RotateCcw aria-hidden="true" />
+                ) : (
+                  <BookOpen aria-hidden="true" />
+                )}
+                <span>{activeView === 'library' ? 'Retour au jeu' : 'Recueil'}</span>
+              </button>
+            </div>
+          </>
+        )}
       </header>
 
-      {/* Main content according to active view */}
-      <main className="mt-6 w-full min-w-0 flex-1">
-        {activeView === 'hub' ? (
-          <RiddleHubView
-            stats={stats}
-            onSelectLevel={handleSelectLevel}
-            onResetStats={resetAllStats}
-          />
-        ) : isFinished ? (
+      {activeView === 'library' ? (
+        <main className="riddles-secondary-view">
+          <RiddleLibraryView />
+        </main>
+      ) : activeView === 'results' ? (
+        <main className="riddles-secondary-view">
           <RiddleResultsView
             game={game}
             onSelectLevel={handleSelectLevel}
-            onBackToHub={handleBackToHub}
+            onBackToHub={() => setActiveView('game')}
           />
-        ) : (
-          <RiddlePlayCard game={game} onBackToMenu={handleBackToHub} />
-        )}
-      </main>
+        </main>
+      ) : (
+        <main className="riddles-workspace">
+          <RiddlePlayCard
+            game={game}
+          />
+        </main>
+      )}
     </section>
   );
 }

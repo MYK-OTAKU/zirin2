@@ -17,6 +17,7 @@ const DESTINATION_ICONS: Record<NavDestinationId, LucideIcon> = {
 export function AppDock() {
   const { pathname } = useLocation();
   const activeDestination = getActiveDestination(pathname);
+  const isRiddlesPage = pathname === '/devinettes';
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 sm:bottom-6">
@@ -26,8 +27,12 @@ export function AppDock() {
       >
         <div className="hidden sm:block">
           <DockCharacter
-            scene={activeDestination.scene}
-            label={activeDestination.sceneDescription}
+            scene={isRiddlesPage ? 'seated' : activeDestination.scene}
+            label={
+              isRiddlesPage
+                ? 'Personnage assis à une table'
+                : activeDestination.sceneDescription
+            }
           />
         </div>
 
@@ -41,10 +46,15 @@ export function AppDock() {
                 <NavLink
                   to={item.path}
                   aria-current={isActive ? 'page' : undefined}
+                  title={item.label}
                   className={`group flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary sm:px-4 ${
                     isActive
                       ? 'bg-zirin-primary text-white shadow-sm'
                       : 'text-zirin-ink hover:bg-zirin-sand hover:text-zirin-brown'
+                  } ${
+                    isRiddlesPage
+                      ? 'max-[420px]:w-[66px] max-[420px]:flex-col max-[420px]:gap-0.5 max-[420px]:px-1.5 max-[420px]:py-1 max-[420px]:text-[9px]'
+                      : ''
                   }`}
                 >
                   <Icon
@@ -53,7 +63,9 @@ export function AppDock() {
                     }`}
                     aria-hidden="true"
                   />
-                  <span className={isActive ? 'inline' : 'hidden xs:inline sm:inline'}>
+                  <span
+                    className={isRiddlesPage ? 'inline' : isActive ? 'inline' : 'hidden xs:inline sm:inline'}
+                  >
                     {item.label}
                   </span>
                 </NavLink>

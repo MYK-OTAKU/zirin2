@@ -28,7 +28,7 @@ export interface UseRiddleGameReturn {
   readonly currentQuestionState: RiddleQuestionState;
   readonly currentInputText: string;
   readonly setInputText: (text: string) => void;
-  readonly checkAnswer: () => void;
+  readonly checkAnswer: (text?: string) => void;
   readonly revealAnswer: () => void;
   readonly goToNext: () => void;
   readonly goToPrevious: () => void;
@@ -149,12 +149,13 @@ export function useRiddleGame(initialLevel: RiddleLevel = 'facile'): UseRiddleGa
   );
 
   // Check the answer using smart matcher
-  const checkAnswer = useCallback(() => {
-    if (!currentRiddle || !currentInputText.trim()) return;
+  const checkAnswer = useCallback((text?: string) => {
+    const answerText = text ?? currentInputText;
+    if (!currentRiddle || !answerText.trim()) return;
 
     // Check if points were already awarded previously
     const existing = validationMap[currentRiddle.id];
-    const match = checkRiddleAnswer(currentRiddle.id, currentInputText, currentRiddle.answer);
+    const match = checkRiddleAnswer(currentRiddle.id, answerText, currentRiddle.answer);
 
     let pointsToEarn = 0;
     if (match.isCorrect && (!existing || existing.pointsEarned === 0)) {
@@ -168,7 +169,7 @@ export function useRiddleGame(initialLevel: RiddleLevel = 'facile'): UseRiddleGa
     }
 
     const updatedState: RiddleQuestionState = {
-      userAnswer: currentInputText,
+      userAnswer: answerText,
       isChecked: true,
       isCorrect: match.isCorrect,
       revealed: false,
@@ -183,8 +184,13 @@ export function useRiddleGame(initialLevel: RiddleLevel = 'facile'): UseRiddleGa
       [currentRiddle.id]: updatedState,
     };
 
+    const newAnswers = {
+      ...answersMap,
+      [currentRiddle.id]: answerText,
+    };
+    setAnswersMap(newAnswers);
     setValidationMap(newValidation);
-    persistCurrentProgress(currentIndex, answersMap, newValidation);
+    persistCurrentProgress(currentIndex, newAnswers, newValidation);
   }, [
     currentRiddle,
     currentInputText,

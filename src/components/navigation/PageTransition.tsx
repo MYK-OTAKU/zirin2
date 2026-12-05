@@ -13,7 +13,12 @@ export function PageTransition({ children }: PageTransitionProps) {
   const { pathname } = useLocation();
 
   return (
-    <div key={pathname} className="zirin-page-enter flex min-h-full w-full flex-1 flex-col">
+    <div
+      key={pathname}
+      className={`zirin-page-enter flex min-h-full w-full flex-1 flex-col ${
+        pathname === '/devinettes' ? 'h-full' : ''
+      }`}
+    >
       {children}
     </div>
   );
