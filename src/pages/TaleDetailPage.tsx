@@ -98,6 +98,20 @@ export function TaleDetailPage() {
           <aside className="mt-4 rounded-2xl bg-zirin-sand/70 p-5">
             <h2 className="text-lg font-bold">La morale</h2>
             <p className="mt-2 leading-relaxed text-zirin-ink">{tale.moral}</p>
+            {tale.tags.filter((tag) => tag !== 'conte' && tag !== 'jeunesse').length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Thèmes et repères associés">
+                {tale.tags
+                  .filter((tag) => tag !== 'conte' && tag !== 'jeunesse')
+                  .map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-zirin-brown/15 bg-white/80 px-3 py-1 text-xs font-semibold text-zirin-brown"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+              </ul>
+            )}
           </aside>
         </article>
       </div>

@@ -1,8 +1,7 @@
 import corpus from './zirin-contes-15-corrige.json';
 import djeliBabaCollection from './contes-maliens-djeli-baba.json';
 import societyTaleCollection from './contes-societe-malienne-vol2.json';
-import societyTaleCollectionVol2 from './contes-societe-malienne-vol2.json';
-import type { Tale, TaleChapter } from '../domain/tale';
+import { TALE_CATEGORIES, type Tale, type TaleCategory, type TaleChapter } from '../domain/tale';
 
 interface TaleCorpus {
   schemaVersion: string;
@@ -22,6 +21,10 @@ function isString(value: unknown): value is string {
 
 function isNullableString(value: unknown): value is string | null {
   return value === null || isString(value);
+}
+
+function isTaleCategory(value: unknown): value is TaleCategory {
+  return isString(value) && (TALE_CATEGORIES as readonly string[]).includes(value);
 }
 
 function isChapter(value: unknown): value is TaleChapter {
@@ -48,7 +51,7 @@ function isTale(value: unknown): value is Tale {
     isString(value.origin.note) &&
     isString(value.type) &&
     isString(value.ageRange) &&
-    isString(value.category) &&
+    isTaleCategory(value.category) &&
     isString(value.summary) &&
     isString(value.content.introduction) &&
     Array.isArray(value.content.chapters) &&
@@ -101,18 +104,18 @@ function parseTaleCorpus(value: unknown): TaleCorpus {
   return { schemaVersion, title, language, editorialNote, tales };
 }
 
-const supplementalCategories = [
-  'Justice et vérité',
-  'Générosité et solidarité',
-  'Nature et respect',
-  'Travail et fraternité',
-  'Paix et parole',
-  'Bonté et humilité',
-  'Prudence et sagesse',
-  'Patience et savoir-faire',
-  'Ruse et courage',
-  'Nature et transmission',
-] as const;
+const supplementalCategories: readonly TaleCategory[] = [
+  "L'honnêteté récompensée",
+  'La coopération',
+  'La confiance en soi et le courage',
+  'La dignité du travail',
+  'La coopération',
+  "L'honnêteté récompensée",
+  "L'acceptation de soi et l'utilité de chacun",
+  'La dignité du travail',
+  'La confiance en soi et le courage',
+  'La dignité du travail',
+];
 
 const supplementalSummaries = [
   'À Ségou, un tambour sacré révèle qui dit vrai lorsque le trésor royal disparaît.',
@@ -169,7 +172,30 @@ const supplementalTales: Tale[] = djeliBabaCollection.contes.map((tale, index) =
   };
 });
 
+const societyCategoryById: Record<number, TaleCategory> = {
+  21: 'La coopération',
+  22: "L'acceptation de soi et l'utilité de chacun",
+  23: 'La coopération',
+  24: "L'honnêteté récompensée",
+  25: "L'acceptation de soi et l'utilité de chacun",
+  26: 'La dignité du travail',
+  27: 'La confiance en soi et le courage',
+  28: "L'acceptation de soi et l'utilité de chacun",
+  29: 'La dignité du travail',
+  30: "L'honnêteté récompensée",
+  31: 'La coopération',
+  32: 'La dignité du travail',
+  33: "L'acceptation de soi et l'utilité de chacun",
+  34: 'La dignité du travail',
+  35: 'La confiance en soi et le courage',
+};
+
 const societyTales: Tale[] = societyTaleCollection.contes.map((tale) => {
+  const category = societyCategoryById[tale.id];
+  if (!category) {
+    throw new Error(`La catégorie du conte de société ${tale.id} est manquante.`);
+  }
+
   const firstSentence = tale.histoire.trim().split(/(?<=[.!?])\s+/u)[0] ?? tale.histoire;
   const summary =
     firstSentence.length > 160 ? `${firstSentence.slice(0, 157).trimEnd()}…` : firstSentence;
@@ -192,46 +218,7 @@ const societyTales: Tale[] = societyTaleCollection.contes.map((tale) => {
     },
     type: 'creation_inspiree',
     ageRange: '8-12 ans',
-    category: tale.theme,
-    summary,
-    content: {
-      introduction: '',
-      chapters: [{ title: 'Le récit', text: tale.histoire }],
-      conclusion: '',
-    },
-    moral: tale.moralite,
-    readingTime: Math.max(1, Math.ceil(tale.histoire.trim().split(/\s+/).length / 200)),
-    language: 'fr',
-    audioUrl: null,
-    coverImage: null,
-    tags: [tale.region, tale.theme],
-  };
-});
-
-const societyTalesVol2: Tale[] = societyTaleCollectionVol2.contes.map((tale) => {
-  const firstSentence = tale.histoire.trim().split(/(?<=[.!?])\s+/u)[0] ?? tale.histoire;
-  const summary =
-    firstSentence.length > 160 ? `${firstSentence.slice(0, 157).trimEnd()}…` : firstSentence;
-
-  return {
-    id: `conte-societe-vol2-${String(tale.id).padStart(3, '0')}`,
-    title: tale.titre,
-    slug: tale.titre
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLocaleLowerCase('fr')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, ''),
-    origin: {
-      country: 'Mali',
-      culture: null,
-      status: 'creation_originale_inspiree',
-      source: societyTaleCollectionVol2.collection,
-      note: `Récit issu de la collection « ${societyTaleCollectionVol2.collection} ». Le fichier fourni ne précise pas de source de collecte permettant de l’authentifier comme transcription traditionnelle.`,
-    },
-    type: 'creation_inspiree',
-    ageRange: '8-12 ans',
-    category: tale.theme,
+    category,
     summary,
     content: {
       introduction: '',
@@ -251,17 +238,15 @@ let validatedCorpus: TaleCorpus | undefined;
 
 export function getTales(): readonly Tale[] {
   validatedCorpus ??= parseTaleCorpus(corpus);
-  return [...validatedCorpus.tales, ...supplementalTales, ...societyTales, ...societyTalesVol2];
+  return [...validatedCorpus.tales, ...supplementalTales, ...societyTales];
 }
 
 export function getTaleBySlug(slug: string): Tale | undefined {
   return getTales().find((tale) => tale.slug === slug);
 }
 
-export function getTaleCategories(): string[] {
-  return [...new Set(getTales().map((tale) => tale.category))].sort((a, b) =>
-    a.localeCompare(b, 'fr'),
-  );
+export function getTaleCategories(): TaleCategory[] {
+  return [...TALE_CATEGORIES];
 }
 
 export function getTaleAgeRanges(): string[] {
