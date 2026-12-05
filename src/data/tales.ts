@@ -76,7 +76,9 @@ function isTale(value: unknown): value is Tale {
     typeof value.readingTime === 'number' &&
     value.readingTime > 0 &&
     isString(value.language) &&
-    isNullableString(value.audioUrl) &&\n    (value.audioTracks === undefined || (Array.isArray(value.audioTracks) && value.audioTracks.every(isAudioTrack))) &&
+    isNullableString(value.audioUrl) &&
+    (value.audioTracks === undefined ||
+      (Array.isArray(value.audioTracks) && value.audioTracks.every(isAudioTrack))) &&
     isNullableString(value.coverImage) &&
     Array.isArray(value.tags) &&
     value.tags.every(isString)

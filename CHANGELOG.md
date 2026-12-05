@@ -11,6 +11,9 @@ Toutes les évolutions effectives du produit sont consignées ici ; ne pas confo
 ### Compatibilité
 - Le champ historique audioUrl reste pris en charge pendant la migration des collections existantes.
 
+### Corrigé
+- Correction de l'erreur de parsing TypeScript dans la validation des contes, de la normalisation des slugs et du double affichage de la marque dans l'en-tête du détail.
+
 ## [Unreleased] — 2026-11-21
 ### Ajouté
 - Page Contact/Suggestions responsive, avec formulaire démonstratif local et aperçu sans envoi ni fausse confirmation.
