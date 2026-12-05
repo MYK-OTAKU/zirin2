@@ -46,7 +46,7 @@ export function TaleCollectionPage() {
 
   return (
     <section className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-4 pt-4 pb-28 sm:px-8 sm:pt-6">
-      <header className="flex w-full shrink-0 items-center justify-between gap-3 border-b border-zirin-brown/10 pb-4">
+      <header className="flex w-full shrink-0 items-center justify-between gap-1 border-b border-zirin-brown/10 pb-4 sm:gap-3">
         <ZirinBrand />
         <Link
           to="/contes"
@@ -55,6 +55,7 @@ export function TaleCollectionPage() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Retour aux catégories</span>
         </Link>
+        <ZirinBrand />
       </header>
 
       <div className="mt-6 flex w-full min-w-0 flex-1 flex-col gap-6">

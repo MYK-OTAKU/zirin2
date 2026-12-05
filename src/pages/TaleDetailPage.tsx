@@ -22,6 +22,7 @@ export function TaleDetailPage() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Retour aux contes</span>
         </Link>
+        <ZirinBrand />
       </header>
 
       <div className="mt-6 min-h-0 flex-none overflow-visible pb-4 lg:flex-1 lg:overflow-y-auto">

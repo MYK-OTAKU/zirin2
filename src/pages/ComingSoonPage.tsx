@@ -36,6 +36,7 @@ export function ComingSoonPage({ title, description }: ComingSoonPageProps) {
 
       <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between">
         <ZirinBrand />
+        <ZirinBrand />
       </header>
 
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-5xl flex-col items-start py-10">

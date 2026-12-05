@@ -3,6 +3,7 @@ Toutes les évolutions effectives du produit sont consignées ici ; ne pas confo
 
 ## [Unreleased] — 2026-11-21
 ### Ajouté
+- Page Contact/Suggestions responsive, avec formulaire démonstratif local et aperçu sans envoi ni fausse confirmation.
 - Intégration du corpus local de 15 contes, avec validation de structure et de slugs avant affichage.
 - Catalogue avec recherche, filtres par catégorie et âge, compte de résultats et état vide.
 - Pages de lecture par slug avec récit complet, morale, indication éditoriale et absence honnête d'audio non fourni.

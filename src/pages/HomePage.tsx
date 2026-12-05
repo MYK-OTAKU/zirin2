@@ -24,6 +24,7 @@ export function HomePage() {
           </span>
           <span>Contes &amp; Devinettes</span>
         </Link>
+        <ZirinBrand />
       </header>
 
       {/* Hero core — positioned over the upper baobab canopy so the griot & campfire below stay 100% uncovered */}

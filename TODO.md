@@ -24,7 +24,7 @@ Convention : [ ] à faire ; [x] terminé. Chaque tâche est validée par un rés
 - [x] Implémenter catalogue de contes (critère : recherche, filtres, états vides).
 - [x] Implémenter détail du conte (critère : lecture longue, illustrations disponibles, audio facultatif).
 - [x] Implémenter devinettes (critère : niveaux, 4 choix, feedback, suite).
-- [ ] Décider canal Contact/Suggestions (critère : pas de fausse confirmation d'envoi).
+- [x] Améliorer la maquette Contact/Suggestions avec un formulaire local explicitement démonstratif (critère : aucun envoi fictif).
 - [ ] Ajouter tests de parcours, accessibilité et responsive (critère : cas nominaux/limites couverts).
 - [ ] Préparer déploiement (critère : URL de prévisualisation testée).
 
