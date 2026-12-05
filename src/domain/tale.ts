@@ -13,6 +13,17 @@ export interface TaleChapter {
   text: string;
 }
 
+export interface TaleAudioTrack {
+  id: string;
+  src: string;
+  language: string;
+  label: string;
+  narrator?: string | null;
+  voiceType?: 'human' | 'synthetic';
+  credit?: string | null;
+  rights?: string | null;
+}
+
 export interface Tale {
   id: string;
   title: string;
@@ -36,15 +47,30 @@ export interface Tale {
   moral: string;
   readingTime: number;
   language: string;
+  audioTracks?: TaleAudioTrack[];
+  /** Legacy field kept while older JSON collections are migrated. */
   audioUrl: string | null;
   coverImage: string | null;
   tags: string[];
 }
 
+export function getTaleAudioTracks(tale: Pick<Tale, 'audioTracks' | 'audioUrl' | 'language'>): TaleAudioTrack[] {
+  if (tale.audioTracks?.length) return tale.audioTracks;
+  if (tale.audioUrl) {
+    return [{
+      id: 'audio-legacy',
+      src: tale.audioUrl,
+      language: tale.language,
+      label: 'Version audio',
+    }];
+  }
+  return [];
+}
+
 export function getTaleCategorySlug(category: string): string {
   return category
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\\u0300-\\u036f]/g, '')
     .toLocaleLowerCase('fr')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');

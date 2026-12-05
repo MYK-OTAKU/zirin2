@@ -1,6 +1,16 @@
 # Zirin — Changelog
 Toutes les évolutions effectives du produit sont consignées ici ; ne pas confondre décision de cadrage et fonctionnalité livrée.
 
+## [Unreleased] — 2026-12-05
+### Ajouté
+- Nouvelle expérience « La veillée des contes » sur la page de lecture : modes Lire, Écouter et Lire et écouter lorsque des pistes audio existent.
+- Lecteur audio local accessible : lecture/pause, navigation de 10 secondes, progression, volume, vitesse et sélection de piste multilingue.
+- Modèle de pistes audio avec langue, libellé, narrateur facultatif, indication de voix de synthèse, crédits et droits.
+- Schéma du corpus principal passé en 1.1.0 ; les récits sans média restent sans lecteur et aucun audio fictif n'est ajouté.
+
+### Compatibilité
+- Le champ historique audioUrl reste pris en charge pendant la migration des collections existantes.
+
 ## [Unreleased] — 2026-11-21
 ### Ajouté
 - Page Contact/Suggestions responsive, avec formulaire démonstratif local et aperçu sans envoi ni fausse confirmation.

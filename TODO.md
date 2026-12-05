@@ -46,3 +46,12 @@ Convention : [ ] à faire ; [x] terminé. Chaque tâche est validée par un rés
 - [ ] Rédiger et relire les 20 devinettes et 15 contes (qualité et droits).
 - [ ] Réaliser les maquettes interactives mobile et desktop.
 - [ ] Confirmer le fournisseur e-mail futur et la boîte destinataire.
+
+
+## Expérience « La veillée des contes »
+- [x] Ajouter le modèle de pistes audio et maintenir la compatibilité du champ historique `audioUrl`.
+- [x] Ajouter les métadonnées de pistes audio vides au corpus principal sans inventer de fichiers.
+- [x] Créer le lecteur audio conditionnel avec commandes accessibles.
+- [x] Ajouter les modes Lire, Écouter et Lire et écouter sur la page de détail.
+- [ ] Ajouter et vérifier des fichiers audio réels avec leurs crédits et droits avant d'activer l'écoute sur un conte.
+- [ ] Exécuter le build et le lint dans l'environnement de développement avant publication.

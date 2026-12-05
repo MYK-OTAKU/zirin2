@@ -77,3 +77,12 @@ Un service tiers d'envoi de courriels doit être appelé **côté serveur** pour
 - Le dépôt local valide à l'exécution la structure consommée par l'interface, le nombre d'entrées et l'unicité des identifiants/slugs avant de fournir les contes aux pages.
 - Les routes `/contes` et `/contes/:slug` affichent respectivement la recherche et les filtres locaux, puis la lecture textuelle complète. Les routes audio restent absentes lorsqu'aucun média n'est fourni.
 - Les couvertures non renseignées ne sont pas remplacées par de fausses images. La provenance éditoriale de chaque récit reste visible dans la page de lecture.
+
+
+## Expérience « La veillée des contes » — décembre 2026
+- La page `/contes/:slug` propose la lecture, l'écoute ou les deux lorsque le conte possède au moins une piste audio.
+- Les pistes audio sont des médias locaux/référencés dans les données ; aucune génération vocale, API, authentification ou persistance serveur n'est ajoutée.
+- Modèle `TaleAudioTrack` : identifiant, source, langue, libellé, narrateur facultatif, type de voix (`human` ou `synthetic`), crédit et information de droits.
+- Le lecteur est conditionnel : aucun contrôle audio n'est affiché lorsqu'aucun fichier n'est fourni. Le champ historique `audioUrl` reste accepté comme piste unique de compatibilité.
+- Le lecteur utilise l'élément audio natif du navigateur, avec chargement différé, progression, volume, vitesse et commandes de navigation. Aucune synchronisation texte/audio n'est revendiquée en l'absence de repères temporels.
+- La page et le catalogue existants hors de cette expérience ne sont pas modifiés.

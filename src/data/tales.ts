@@ -1,7 +1,7 @@
 import corpus from './zirin-contes-15-corrige.json';
 import djeliBabaCollection from './contes-maliens-djeli-baba.json';
 import societyTaleCollection from './contes-societe-malienne-vol2.json';
-import { TALE_CATEGORIES, type Tale, type TaleCategory, type TaleChapter } from '../domain/tale';
+import { TALE_CATEGORIES, type Tale, type TaleAudioTrack, type TaleCategory, type TaleChapter } from '../domain/tale';
 
 interface TaleCorpus {
   schemaVersion: string;
@@ -25,6 +25,20 @@ function isNullableString(value: unknown): value is string | null {
 
 function isTaleCategory(value: unknown): value is TaleCategory {
   return isString(value) && (TALE_CATEGORIES as readonly string[]).includes(value);
+}
+
+function isAudioTrack(value: unknown): value is TaleAudioTrack {
+  return (
+    isRecord(value) &&
+    isString(value.id) &&
+    isString(value.src) &&
+    isString(value.language) &&
+    isString(value.label) &&
+    (value.narrator === undefined || isNullableString(value.narrator)) &&
+    (value.voiceType === undefined || value.voiceType === 'human' || value.voiceType === 'synthetic') &&
+    (value.credit === undefined || isNullableString(value.credit)) &&
+    (value.rights === undefined || isNullableString(value.rights))
+  );
 }
 
 function isChapter(value: unknown): value is TaleChapter {
@@ -62,7 +76,7 @@ function isTale(value: unknown): value is Tale {
     typeof value.readingTime === 'number' &&
     value.readingTime > 0 &&
     isString(value.language) &&
-    isNullableString(value.audioUrl) &&
+    isNullableString(value.audioUrl) &&\n    (value.audioTracks === undefined || (Array.isArray(value.audioTracks) && value.audioTracks.every(isAudioTrack))) &&
     isNullableString(value.coverImage) &&
     Array.isArray(value.tags) &&
     value.tags.every(isString)

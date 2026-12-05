@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "title": "Zirin — Corpus de 15 contes",
   "language": "fr",
   "editorialNote": "Les 15 récits de ce fichier sont des créations originales contemporaines inspirées de thèmes, de motifs narratifs et d'éléments de la vie ouest-africaine. Ils ne sont pas des transcriptions ni des adaptations fidèles des contes bambara recueillis dans les ouvrages évoqués précédemment. Aucune provenance traditionnelle précise n'est revendiquée. Pour publier un récit comme patrimoine authentifié, il faut le confronter à une source orale ou éditée identifiable et vérifier les droits.",
@@ -42,7 +42,8 @@
         "origines et sagesse",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-002",
@@ -82,7 +83,8 @@
         "famille et liberté",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-003",
@@ -122,7 +124,8 @@
         "courage et discernement",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-004",
@@ -162,7 +165,8 @@
         "énigmes et intelligence",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-005",
@@ -202,7 +206,8 @@
         "musique et entraide",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-006",
@@ -242,7 +247,8 @@
         "partage et générosité",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-007",
@@ -282,7 +288,8 @@
         "famille et justice",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-008",
@@ -322,7 +329,8 @@
         "bonté et vérité",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-009",
@@ -362,7 +370,8 @@
         "mystère et prudence",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-010",
@@ -402,7 +411,8 @@
         "fraternité et responsabilité",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-011",
@@ -442,7 +452,8 @@
         "solidarité et courage",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-012",
@@ -482,7 +493,8 @@
         "famille et réconciliation",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-013",
@@ -522,7 +534,8 @@
         "sagesse et modération",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-014",
@@ -562,7 +575,8 @@
         "échanges et honnêteté",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     },
     {
       "id": "conte-015",
@@ -602,7 +616,8 @@
         "partage et humilité",
         "conte",
         "jeunesse"
-      ]
+      ],
+      "audioTracks": []
     }
   ]
 }
