@@ -80,16 +80,15 @@ export function TalesPage() {
 
   return (
     <section className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-4 pt-3 pb-28 sm:px-8 sm:pt-4 xl:h-[calc(100dvh-6rem)] xl:min-h-0 xl:overflow-hidden xl:pb-2">
-      <header className="flex w-full shrink-0 items-center justify-between gap-1 border-b border-zirin-brown/10 pb-3 sm:gap-3">
+      <header className="grid w-full shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-1 border-b border-zirin-brown/10 pb-3 sm:gap-3">
         <ZirinBrand />
         <Link
           to="/contes/tous"
-          className="inline-flex min-h-10 min-w-0 items-center gap-2 rounded-full border border-zirin-brown/15 bg-white px-3 py-2 text-xs leading-tight font-bold text-zirin-brown transition hover:border-zirin-terracotta/40 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary sm:px-4 sm:text-sm"
+          className="col-start-2 inline-flex min-h-10 min-w-0 items-center gap-2 rounded-full border border-zirin-brown/15 bg-white px-3 py-2 text-xs leading-tight font-bold text-zirin-brown transition hover:border-zirin-terracotta/40 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary sm:px-4 sm:text-sm"
         >
           <BookOpen className="h-4 w-4" aria-hidden="true" />
           <span className="text-center">Explorer tous les contes</span>
         </Link>
-        <ZirinBrand />
       </header>
 
       <div className="mt-4 flex w-full flex-1 flex-col gap-5 xl:min-h-0 xl:justify-between xl:gap-3">

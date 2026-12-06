@@ -10,11 +10,11 @@ export function HomePage() {
       <HomeBackdrop />
 
       {/* Top brand bar */}
-      <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between">
+      <header className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-[1fr_auto_1fr] items-center">
         <ZirinBrand />
         <Link
           to="/contes"
-          className="group hidden items-center gap-2.5 rounded-full border border-zirin-brown/15 bg-zirin-ivory/90 py-1.5 pr-4 pl-2 text-sm font-semibold text-zirin-brown shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-zirin-primary/40 hover:bg-zirin-ivory hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zirin-primary sm:inline-flex"
+          className="group col-start-2 hidden items-center gap-2.5 rounded-full border border-zirin-brown/15 bg-zirin-ivory/90 py-1.5 pr-4 pl-2 text-sm font-semibold text-zirin-brown shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-zirin-primary/40 hover:bg-zirin-ivory hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zirin-primary sm:inline-flex"
         >
           <span
             aria-hidden="true"
@@ -24,7 +24,6 @@ export function HomePage() {
           </span>
           <span>Contes &amp; Devinettes</span>
         </Link>
-        <ZirinBrand />
       </header>
 
       {/* Hero core — positioned over the upper baobab canopy so the griot & campfire below stay 100% uncovered */}

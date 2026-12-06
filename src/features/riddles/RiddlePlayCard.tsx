@@ -165,6 +165,9 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
         </header>
 
         <div className="riddle-partie-question">
+          <div className="riddle-partie-question-scene" aria-hidden="true">
+            <img src={`${import.meta.env.BASE_URL}images/hero-bg-v6.jpg`} alt="" />
+          </div>
           <p>« {currentRiddle.question} »</p>
 
           <div className="riddle-partie-tools">

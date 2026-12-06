@@ -20,7 +20,7 @@ export function AppDock() {
   const isRiddlesPage = pathname === '/devinettes';
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 sm:bottom-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 sm:bottom-4">
       <nav
         aria-label="Navigation principale"
         className="pointer-events-auto flex max-w-full items-center gap-1.5 rounded-[var(--radius-dock)] border border-zirin-brown/15 bg-zirin-ivory/95 p-1.5 shadow-[var(--shadow-dock)] backdrop-blur-md sm:gap-2 sm:p-2"
