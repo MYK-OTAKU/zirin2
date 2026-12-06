@@ -11,11 +11,14 @@ Toutes les évolutions effectives du produit sont consignées ici ; ne pas confo
 ### Devinettes
 - Feedback des réponses : étoile animée et effet sonore distinct selon le résultat.
 - Fond illustré discret sous la question, avec un voile clair pour préserver la lisibilité des contrôles.
+- Affichage mobile compact avec sélecteur de séries repliable, choix en colonne et navigation qui ne recouvre pas le contenu.
 - Petit espace ajouté entre le contenu des devinettes et le dock de navigation, y compris sur mobile.
 - Bords des panneaux alignés sur ceux du logo et du bouton Explorer.
 
 ### Navigation et contes
 - Dock de navigation abaissé légèrement et uniformément sur toutes les pages.
+- Dans le dock, seul l’onglet actif affiche son libellé ; les autres destinations restent en icônes seules.
+- Sur Devinettes mobile, libellé aligné à côté de l’icône sans afficher le personnage du dock.
 - Logo Zirin en double supprimé de l’en-tête Contes ; le bouton d’exploration reste centré.
 - Logo Zirin en double supprimé de l’en-tête Accueil ; le bouton d’exploration reste centré.
 

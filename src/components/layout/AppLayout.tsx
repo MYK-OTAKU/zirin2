@@ -25,7 +25,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         id="main-content"
         className={`zirin-main-scroll relative flex min-h-0 flex-1 flex-col ${
           isRiddlesPage
-            ? 'riddles-main-scroll overflow-x-hidden overflow-y-auto pb-[72px]'
+            ? 'riddles-main-scroll overflow-x-hidden overflow-y-auto pb-[72px] max-[640px]:pb-2'
             : `overflow-x-hidden overflow-y-auto ${isFullBleed ? 'pb-0 lg:overflow-hidden' : 'pb-24'}`
         }`}
       >

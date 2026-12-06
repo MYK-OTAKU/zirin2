@@ -35,7 +35,7 @@ Familles exactes à valider. Taille du texte de lecture confortable, largeur de 
 - Aucune coupure de contenu causée par un `100vh` rigide.
 
 ## 6. Composants
-- `AppDock` : quatre destinations, état actif, focus clavier, libellés ; position basse homogène sur toutes les pages.
+- `AppDock` : quatre destinations, état actif, focus clavier ; seul l’onglet actif affiche son libellé à côté de l’icône, les autres gardent leur icône seule. Le personnage reste masqué dans le dock mobile des devinettes.
 - `DockCharacter` : stickman/sticker minimaliste, tête ronde, corps et membres stylisés.
 - `PageTransition` : transition de page de livre légère et réversible.
 - `TaleCard` : illustration, titre, résumé bref, cible tactile accessible.
@@ -51,7 +51,7 @@ Prévoir `prefers-reduced-motion` : personnage statique, transitions instantané
 
 ## 8. Écrans
 **Accueil** : accroche « Les contes de notre enfance reprennent vie. », description très courte, deux CTA, décor discret.
-**Devinettes** : niveau à gauche / question et choix à droite sur desktop ; ordre vertical sur mobile. La question peut recevoir un fond illustré discret, toujours atténué pour préserver le contraste. Résultat immédiat, explication et suite.
+**Devinettes** : niveau à gauche / question et choix à droite sur desktop ; ordre vertical sur mobile. Sur petit écran, le choix du recueil reste compact et repliable, les réponses passent en colonne et le dock suit le contenu sans le recouvrir. La question peut recevoir un fond illustré discret, toujours atténué pour préserver le contraste. Résultat immédiat, explication et suite.
 **Contes** : titre, recherche, filtres et deux carrousels de cartes, sans surcharge.
 **Détail conte** : couverture et texte organisé en sections ; illustrations contextuelles ; commandes audio seulement si média disponible ; lecture prioritaire.
 **Contact/Suggestions** : formulaire épuré, explicitement démonstratif tant qu'aucun service n'envoie les données.

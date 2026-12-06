@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Award,
+  ChevronDown,
   Leaf,
   Eye,
   EyeOff,
@@ -54,6 +55,7 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
   const [hintVisible, setHintVisible] = useState(false);
   const [choicesVisible, setChoicesVisible] = useState(true);
   const [finished, setFinished] = useState(false);
+  const [seriesListExpanded, setSeriesListExpanded] = useState(false);
 
   if (!currentRiddle) {
     return <section className="riddle-partie-empty">Aucune devinette disponible.</section>;
@@ -68,6 +70,7 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
     setHintVisible(false);
     setChoicesVisible(true);
     setFinished(false);
+    setSeriesListExpanded(false);
     resumeOrStartGame(nextLevel);
   };
 
@@ -76,7 +79,12 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
     setHintVisible(false);
     setChoicesVisible(true);
     setFinished(false);
+    setSeriesListExpanded(false);
     jumpToIndex(nextDeck * 5);
+  };
+
+  const toggleSeriesList = () => {
+    setSeriesListExpanded((expanded) => !expanded);
   };
 
   const selectChoice = (option: string) => {
@@ -117,9 +125,18 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
     return (
       <article className="riddle-partie-layout riddle-partie-finished" aria-label="Bilan de la série">
         <section className="riddle-console">
-          <ConsoleHeader />
+          <ConsoleHeader
+            seriesListExpanded={seriesListExpanded}
+            onToggleSeries={toggleSeriesList}
+          />
           <LevelTabs level={level} onSelectLevel={selectLevel} />
-          <DeckList deckIndex={deckIndex} level={level} onSelectDeck={selectDeck} />
+          <DeckList
+            deckIndex={deckIndex}
+            level={level}
+            onSelectDeck={selectDeck}
+            seriesListExpanded={seriesListExpanded}
+            onToggleSeries={toggleSeriesList}
+          />
           <ConsoleFooter />
         </section>
         <section className="riddle-partie-card" role="status">
@@ -138,9 +155,18 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
   return (
     <article className="riddle-partie-layout" aria-label="Partie de devinettes">
       <section className="riddle-console" aria-label="Choix du recueil">
-        <ConsoleHeader />
+        <ConsoleHeader
+          seriesListExpanded={seriesListExpanded}
+          onToggleSeries={toggleSeriesList}
+        />
         <LevelTabs level={level} onSelectLevel={selectLevel} />
-        <DeckList deckIndex={deckIndex} level={level} onSelectDeck={selectDeck} />
+        <DeckList
+          deckIndex={deckIndex}
+          level={level}
+          onSelectDeck={selectDeck}
+          seriesListExpanded={seriesListExpanded}
+          onToggleSeries={toggleSeriesList}
+        />
         <ConsoleFooter />
       </section>
 
@@ -284,7 +310,13 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
   );
 }
 
-function ConsoleHeader() {
+function ConsoleHeader({
+  seriesListExpanded,
+  onToggleSeries,
+}: {
+  seriesListExpanded: boolean;
+  onToggleSeries: () => void;
+}) {
   return (
     <header className="riddle-console-header">
       <div>
@@ -292,6 +324,18 @@ function ConsoleHeader() {
         <h2>Choix du Recueil</h2>
       </div>
       <span>45 énigmes</span>
+      <button
+        type="button"
+        className="riddle-console-series-toggle"
+        aria-expanded={seriesListExpanded}
+        onClick={onToggleSeries}
+      >
+        Séries
+        <ChevronDown
+          aria-hidden="true"
+          className={seriesListExpanded ? 'is-expanded' : ''}
+        />
+      </button>
     </header>
   );
 }
@@ -328,14 +372,35 @@ function DeckList({
   deckIndex,
   level,
   onSelectDeck,
+  seriesListExpanded,
+  onToggleSeries,
 }: {
   deckIndex: number;
   level: RiddleLevel;
   onSelectDeck: (index: number) => void;
+  seriesListExpanded: boolean;
+  onToggleSeries: () => void;
 }) {
+  const activeDeck = DECKS[deckIndex]!;
+  const ActiveDeckIcon = activeDeck.icon;
+
   return (
-    <div className="riddle-console-decks">
+    <div className={`riddle-console-decks ${seriesListExpanded ? 'is-mobile-open' : ''}`}>
       <span>Séries disponibles</span>
+      <button
+        type="button"
+        className="riddle-mobile-deck-summary"
+        aria-expanded={seriesListExpanded}
+        aria-label={`Série ${activeDeck.numeral}, ${activeDeck.name}. Afficher les séries disponibles`}
+        onClick={onToggleSeries}
+      >
+        <span className="riddle-deck-icon"><ActiveDeckIcon aria-hidden="true" /></span>
+        <span className="riddle-deck-copy">
+          <strong><b>{activeDeck.numeral}</b> {activeDeck.name}</strong>
+          <small>5 devinettes · Touchez pour changer</small>
+        </span>
+        <span className="riddle-deck-status">Active</span>
+      </button>
       {DECKS.map((deck, index) => {
         const Icon = deck.icon;
         return (
