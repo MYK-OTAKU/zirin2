@@ -3,6 +3,7 @@ Toutes les évolutions effectives du produit sont consignées ici ; ne pas confo
 
 ## [Unreleased] — 2026-12-05
 ### Ajouté
+- Configuration du chemin de base selon la cible : racine Netlify et sous-chemin GitHub Pages ; ajout de la règle de repli SPA Netlify.
 - Nouvelle expérience « La veillée des contes » sur la page de lecture : modes Lire, Écouter et Lire et écouter lorsque des pistes audio existent.
 - Lecteur audio local accessible : lecture/pause, navigation de 10 secondes, progression, volume, vitesse et sélection de piste multilingue.
 - Modèle de pistes audio avec langue, libellé, narrateur facultatif, indication de voix de synthèse, crédits et droits.
