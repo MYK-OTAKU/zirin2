@@ -6,7 +6,7 @@ import {
   Send,
   UserRound,
 } from 'lucide-react';
-import { ZirinBrand } from '../components/ui/ZirinBrand';
+import { AppHeader } from '../components/layout/AppHeader';
 
 interface SuggestionPreview {
   name: string;
@@ -31,12 +31,12 @@ export function ContactPage() {
   }
 
   return (
-    <section className="relative flex min-h-full w-full flex-1 flex-col px-4 pt-3 pb-32 sm:px-8 sm:pt-5 sm:pb-28 lg:justify-start lg:px-12 lg:pb-24 lg:overflow-hidden">
+    <section className="relative flex min-h-full w-full flex-1 flex-col px-6 pt-5 pb-32 sm:px-10 sm:pt-7 sm:pb-28 lg:justify-start lg:px-16 lg:pb-24 lg:overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
         <img
-          src={`${import.meta.env.BASE_URL}images/hero-bg-photo.jpg`}
+          src={`${import.meta.env.BASE_URL}images/contact-bg.jpg`}
           alt=""
-          decoding="async"
+          decoding="sync"
           fetchPriority="high"
           className="h-full w-full object-cover object-[center_58%]"
         />
@@ -49,10 +49,7 @@ export function ContactPage() {
         />
       </div>
 
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between">
-        <ZirinBrand />
-        <ZirinBrand />
-      </header>
+      <AppHeader />
 
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col py-3 sm:py-4 lg:max-h-[calc(100dvh-7.5rem)] lg:justify-center">
         <h1 className="text-center text-2xl font-bold text-zirin-ivory [text-shadow:0_3px_18px_rgba(20,10,4,0.9)] sm:text-3xl lg:text-4xl">

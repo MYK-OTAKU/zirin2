@@ -177,8 +177,13 @@ export function RiddlePlayCard({ game }: RiddlePlayCardProps) {
               <SlidersHorizontal />
             </div>
             <div>
-              <h1 id="partie-title">Partie Devinette</h1>
-              <p>
+              <h1
+                id="partie-title"
+                className="!text-zirin-ivory [text-shadow:0_2px_10px_rgba(20,10,4,0.85)]"
+              >
+                Partie Devinette
+              </h1>
+              <p className="!text-zirin-sand [text-shadow:0_1px_6px_rgba(20,10,4,0.8)]">
                 {LEVEL_LABELS[level]} · Série {DECKS[deckIndex]!.numeral} —
                 {' '}Devinette {deckPosition + 1} sur 5
               </p>
@@ -349,7 +354,7 @@ function LevelTabs({
 }) {
   return (
     <div className="riddle-console-level">
-      <span>Niveau de difficulté</span>
+      <span className="!text-white [text-shadow:0_2px_10px_rgba(10,5,2,0.95)]">Niveau de difficulté</span>
       <div role="tablist" aria-label="Niveaux de difficulté">
         {(['facile', 'moyen', 'difficile'] as const).map((item) => (
           <button
@@ -386,7 +391,7 @@ function DeckList({
 
   return (
     <div className={`riddle-console-decks ${seriesListExpanded ? 'is-mobile-open' : ''}`}>
-      <span>Séries disponibles</span>
+      <span className="!text-white [text-shadow:0_2px_10px_rgba(10,5,2,0.95)]">Séries disponibles</span>
       <button
         type="button"
         className="riddle-mobile-deck-summary"
@@ -429,7 +434,7 @@ function ConsoleFooter() {
   return (
     <div className="riddle-console-footer">
       <Lightbulb aria-hidden="true" />
-      <span>Sélectionnez un niveau puis une série pour jouer à droite.</span>
+      <span className="!text-white [text-shadow:0_2px_10px_rgba(10,5,2,0.95)]">Sélectionnez un niveau puis une série pour jouer à droite.</span>
     </div>
   );
 }

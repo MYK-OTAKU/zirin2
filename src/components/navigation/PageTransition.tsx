@@ -14,8 +14,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
   return (
     <div
-      key={pathname}
-      className={`zirin-page-enter flex min-h-full w-full flex-1 flex-col ${
+      className={`flex min-h-full w-full flex-1 flex-col ${
         pathname === '/devinettes' ? 'h-full' : ''
       }`}
     >

@@ -1,8 +1,8 @@
 import { ArrowRight, BookOpen, Sparkles, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { AppHeader } from '../components/layout/AppHeader';
 import { ActionLink } from '../components/ui/Button';
 import { HomeBackdrop } from '../components/ui/HomeBackdrop';
-import { ZirinBrand } from '../components/ui/ZirinBrand';
 
 export function HomePage() {
   return (
@@ -10,24 +10,25 @@ export function HomePage() {
       <HomeBackdrop />
 
       {/* Top brand bar */}
-      <header className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-[1fr_auto_1fr] items-center">
-        <ZirinBrand />
-        <Link
-          to="/contes"
-          className="group col-start-2 hidden items-center gap-2.5 rounded-full border border-zirin-brown/15 bg-zirin-ivory/90 py-1.5 pr-4 pl-2 text-sm font-semibold text-zirin-brown shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-zirin-primary/40 hover:bg-zirin-ivory hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zirin-primary sm:inline-flex"
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-zirin-primary/15 text-zirin-primary transition-transform duration-200 group-hover:scale-105"
+      <AppHeader
+        rightAction={
+          <Link
+            to="/contes"
+            className="group hidden items-center gap-2.5 rounded-full border border-zirin-brown/15 bg-zirin-ivory/90 py-1.5 pr-4 pl-2 text-sm font-semibold text-zirin-brown shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-zirin-primary/40 hover:bg-zirin-ivory hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zirin-primary sm:inline-flex"
           >
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <span>Contes &amp; Devinettes</span>
-        </Link>
-      </header>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-zirin-primary/15 text-zirin-primary transition-transform duration-200 group-hover:scale-105"
+            >
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <span>Contes &amp; Devinettes</span>
+          </Link>
+        }
+      />
 
-      {/* Hero core — positioned over the upper baobab canopy so the griot & campfire below stay 100% uncovered */}
-      <div className="relative z-10 mx-auto mt-1 mb-auto flex w-full max-w-3xl flex-col items-center pt-1 text-center sm:mt-2">
+      {/* Hero core — centered vertically in the hero space */}
+      <div className="relative z-10 mx-auto my-auto flex w-full max-w-3xl flex-col items-center pt-1 text-center">
         <p className="rounded-full border border-zirin-ivory/25 bg-zirin-brown/75 px-4 py-1 text-xs font-bold tracking-wider text-zirin-sand uppercase shadow-sm backdrop-blur-xs">
           Patrimoine oral malien et africain
         </p>

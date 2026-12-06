@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, Clock3, Pause, Play } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ZirinBrand } from '../components/ui/ZirinBrand';
+import { AppHeader } from '../components/layout/AppHeader';
 import { getTales } from '../data/tales';
 import { getTaleCategorySlug, TALE_CATEGORIES } from '../domain/tale';
 import storyImage from '../assets/illustrations/hero.jpg';
@@ -79,17 +79,35 @@ export function TalesPage() {
   }, [carouselPaused, featuredTales.length, scrollFeatured]);
 
   return (
-    <section className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-4 pt-3 pb-28 sm:px-8 sm:pt-4 xl:h-[calc(100dvh-6rem)] xl:min-h-0 xl:overflow-hidden xl:pb-2">
-      <header className="grid w-full shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-1 border-b border-zirin-brown/10 pb-3 sm:gap-3">
-        <ZirinBrand />
-        <Link
-          to="/contes/tous"
-          className="col-start-2 inline-flex min-h-10 min-w-0 items-center gap-2 rounded-full border border-zirin-brown/15 bg-white px-3 py-2 text-xs leading-tight font-bold text-zirin-brown transition hover:border-zirin-terracotta/40 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary sm:px-4 sm:text-sm"
-        >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
-          <span className="text-center">Explorer tous les contes</span>
-        </Link>
-      </header>
+    <section className="relative mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pt-5 pb-28 sm:px-10 sm:pt-7 xl:h-[calc(100dvh-6rem)] xl:min-h-0 xl:overflow-hidden xl:pb-2 lg:px-16">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 select-none">
+        <img
+          src={`${import.meta.env.BASE_URL}images/tales-bg.jpg`}
+          alt=""
+          decoding="sync"
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center opacity-20"
+        />
+        <div
+          className="absolute "
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255, 249, 240, 0.8) 0%, rgba(255, 249, 240, 0.68) 55%, rgba(255, 249, 240, 0.85) 100%)',
+          }}
+        />
+      </div>
+      <AppHeader
+        className="border-b border-zirin-brown/10 pb-3"
+        rightAction={
+          <Link
+            to="/contes/tous"
+            className="inline-flex min-h-10 min-w-0 items-center gap-2 rounded-full border border-zirin-brown/15 bg-white px-3 py-2 text-xs leading-tight font-bold text-zirin-brown transition hover:border-zirin-terracotta/40 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary sm:px-4 sm:text-sm"
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <span className="text-center">Explorer tous les contes</span>
+          </Link>
+        }
+      />
 
       <div className="mt-4 flex w-full flex-1 flex-col gap-5 xl:min-h-0 xl:justify-between xl:gap-3">
         <section aria-labelledby="featured-tales-title" className="w-full shrink-0">
@@ -197,14 +215,24 @@ export function TalesPage() {
             </h2>
           </div>
 
-          <ul className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5" role="list">
-            {mainCategories.map((item) => (
+          <ul className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5" role="list">
+            {mainCategories.map((item, index) => (
               <li key={item.name} className="h-full">
                 <Link
                   to={`/contes/themes/${getTaleCategorySlug(item.name)}`}
-                  className="flex h-full min-h-11 items-center justify-center rounded-xl border border-zirin-brown/15 bg-white px-3 py-2 text-center text-sm leading-snug font-bold text-zirin-brown transition hover:border-zirin-terracotta/50 hover:bg-zirin-sand/50 hover:text-zirin-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary"
+                  className="group relative flex h-full min-h-24 flex-col justify-between overflow-hidden rounded-2xl border border-zirin-brown/15 bg-white p-3.5 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zirin-terracotta/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zirin-primary"
                 >
-                  {item.name}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-zirin-sand/70 px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-zirin-brown/80">
+                      #{String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="rounded-full bg-zirin-primary/10 px-2 py-0.5 text-[11px] font-bold text-zirin-primary">
+                      {item.count} {item.count > 1 ? 'contes' : 'conte'}
+                    </span>
+                  </div>
+                  <span className="mt-2 line-clamp-2 text-sm leading-snug font-bold text-zirin-brown transition-colors group-hover:text-zirin-terracotta">
+                    {item.name}
+                  </span>
                 </Link>
               </li>
             ))}

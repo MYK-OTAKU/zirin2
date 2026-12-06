@@ -12,8 +12,14 @@ export function AppLayout({ children }: AppLayoutProps) {
   const isFullBleed = pathname === '/' || pathname === '/contact';
   const isRiddlesPage = pathname === '/devinettes';
 
+  const isDarkCanvas = isFullBleed || isRiddlesPage;
+
   return (
-    <div className="relative flex h-dvh flex-col overflow-hidden bg-zirin-ivory text-zirin-ink">
+    <div
+      className={`relative flex h-dvh flex-col overflow-hidden transition-colors duration-200 ${
+        isDarkCanvas ? 'bg-zirin-brown-deep text-zirin-ivory' : 'bg-zirin-ivory text-zirin-ink'
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-zirin-brown focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zirin-ivory"
