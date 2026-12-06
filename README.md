@@ -23,5 +23,5 @@ Documentation de cadrage pour développer une **maquette interactive**, pas le p
 Le corpus de 15 contes est intégré dans `src/data/zirin-contes-15-corrige.json` et sert le catalogue ainsi que les pages de lecture. Les récits sont signalés comme des créations contemporaines inspirées, sans provenance traditionnelle revendiquée. Le corpus de 20 devinettes et la validation finale des contenus restent à faire.
 
 ## Déploiement
-- Netlify : utiliser la commande `npm run build` et publier le dossier `dist` (défini dans `netlify.toml`). Le site est construit à la racine par défaut.
+- Netlify : utiliser la commande `npm run build` et publier le dossier `dist` (défini dans `netlify.toml`), avec le chemin de base `/`.
 - GitHub Pages : le workflow définit `VITE_BASE_PATH=/zirin2/` pour le sous-chemin du dépôt.
